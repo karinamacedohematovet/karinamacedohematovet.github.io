@@ -859,18 +859,19 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
         return;
       }
       if (r.situacao === 'expirado') { telaInfo('Prazo do retorno encerrado', 'O retorno podia ser marcado até ' + dataCurtaTxt(r.ate) + '. Fale com a ' + r.profissional.nome + ' pelo WhatsApp.', '', '<a class="btn zap" target="_blank" rel="noopener" href="' + esc(falar) + '">Falar pelo WhatsApp</a>'); return; }
+      if (r.situacao === 'sem_clinica') { telaInfo('Retorno pelo WhatsApp', 'O retorno é na ' + r.clinicaConsulta + ', que está sem agenda online no momento. Fale com a ' + r.profissional.nome + ' para marcar.', '', '<a class="btn zap" target="_blank" rel="noopener" href="' + esc(falar) + '">Falar pelo WhatsApp</a>'); return; }
       if (r.situacao !== 'aberto') { telaInfo('Consulta cancelada', 'Esta consulta foi cancelada, então não há retorno para marcar.', '', '<a class="btn sec" href="./">Agendar consulta</a>'); return; }
       D = { profissional: r.profissional, agenda: r.agenda, clinicas: r.clinicas, campos: [], disponibilidade: r.disponibilidade, hoje: r.hoje };
       S = { etapa: 1, clinica: S.clinica || null, data: null, hora: null, mes: null, valores: {}, resultado: null,
         retorno: { codigo: r.codigo, k: k, animal: animal, especie: r.especie, tutor: r.tutor, ate: r.ate } };
       $('frTitulo').textContent = 'Retorno de ' + animal;
-      $('frTexto').textContent = 'Escolha um horário até ' + dataLonga(r.ate) + '.';
+      $('frTexto').textContent = 'Na ' + D.clinicas[0].nome + '. Escolha um horário até ' + dataLonga(r.ate) + '.';
       $('faixaRetorno').hidden = false;
       var lis = $('passos').querySelectorAll('button');
       lis[2].textContent = 'Confirmar';
-      if (D.clinicas.length === 1) S.clinica = D.clinicas[0].id;
+      S.clinica = D.clinicas[0].id;   // retorno sempre na clínica da consulta: já começa nos horários
       $('t1').textContent = 'Onde será o retorno?';
-      if (depois) depois(); else ir(1);
+      if (depois) depois(); else ir(2);
     }).catch(function () { falhaInicial('Sem conexão com a agenda. Verifique sua internet e abra o link de novo.'); });
   }
 

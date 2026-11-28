@@ -473,7 +473,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function dataCurtaS(ds) { var p = ds.split('-'); return p[2] + '/' + p[1]; }
   function msgRetorno(a) {
     var animal = valor(a, 'animal') || 'seu animal', tutor = (valor(a, 'tutor') || '').split(' ')[0];
-    return 'Olá' + (tutor ? ', ' + tutor : '') + '! Aqui é da agenda da ' + cfg.profissional.nome + '. Para marcar o retorno de ' + animal +
+    return 'Olá' + (tutor ? ', ' + tutor : '') + '! Aqui é da agenda da ' + cfg.profissional.nome + '. Para marcar o retorno de ' + animal + ' na ' + a.clinica +
       ', é só escolher o dia e o horário por este link (disponível até ' + DIAS[semana(a.prazoRetorno)].toLowerCase() + ', ' + dataCurtaS(a.prazoRetorno) + '):\n\n' + a.linkRetorno +
       '\n\nOs dados de vocês já estão salvos, é só confirmar.';
   }
