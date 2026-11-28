@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=FRDev%20&display=swap" rel="stylesheet">
 <style>
   :root {
     --vinho: #722331; --vinho-escuro: #561826; --cobre: #8A3A3A; --rosa: #F3E4E7; --rosa-borda: #E5CDD2;
@@ -233,12 +234,40 @@
   .ret .acts { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .ret .acts .btn { flex: 1; min-width: 130px; }
 
+  /* Agenda no celular */
+  .sem-nav { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; }
+  .sem-nav .mes-t { flex: 1; font-family: var(--serif); font-size: 20px; color: var(--tinta); }
+  .dia-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 2px 10px; }
+  .dia-cab h2 { font-size: 21px; color: var(--tinta); }
+  .dia-cab span { font-size: 13px; color: var(--cinza); white-space: nowrap; }
+  .faixa-dias button.off { background: transparent; border-color: transparent; color: #B9B1B3; }
+  .faixa-dias button.off b { color: #B9B1B3; font-weight: 500; }
+  .faixa-dias button.off[aria-pressed="true"] { background: var(--cinza-claro); border-color: var(--cinza-claro); color: #fff; }
+  .faixa-dias button.off[aria-pressed="true"] b { color: #fff; }
+  .dia-vazio { background: #fff; border: 1px dashed var(--rosa-borda); border-radius: 18px; padding: 28px 20px; text-align: center; }
+  .dia-vazio svg { width: 44px; height: 44px; stroke: var(--rosa-borda); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dia-vazio p { margin: 8px 0 16px; color: var(--cinza); }
+  .dia-vazio b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--tinta); margin-top: 6px; }
+  .folga span { background: var(--porcelana); border-radius: 999px; padding: 4px 10px; }
+  .redondo.girando svg { animation: girar .8s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* Assinatura FR Dev (nas cores da agenda) */
+  .assinatura { text-align: center; padding: 8px 18px 28px; }
+  .frdev { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--cinza-claro); font-size: 12px; }
+  .frdev:hover .fr-nome { text-decoration: underline; }
+  .fr-selo { width: 22px; height: 22px; border-radius: 6px; background: var(--vinho); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 1px; font: 700 10px/1 'Space Grotesk', var(--sans); letter-spacing: -.04em; }
+  .fr-selo i { display: inline-block; width: 2px; height: 10px; border-radius: 1px; background: #E7B7BF; }
+  .fr-nome { font: 700 13px/1 'Space Grotesk', var(--sans); color: var(--tinta); letter-spacing: -.02em; }
+  .fr-nome b { color: var(--vinho); font-weight: 700; }
+
   /* Navegação inferior no celular (jeito de app) */
   .navbaixo { display: none; }
   @media (max-width: 759px) {
     .abas { display: none; }
     .barra .in { padding-bottom: 12px; }
-    main { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+    main { padding-bottom: 24px; }
+    .assinatura { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
     .navbaixo { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: #fff; border-top: 1px solid var(--linha); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
     .navbaixo button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 10.5px; font-weight: 600; color: var(--cinza-claro); cursor: pointer; }
     .navbaixo svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -261,6 +290,7 @@
     <label class="chave" style="margin-top:14px"><input type="checkbox" id="lembrar" checked> Manter conectada neste aparelho</label>
     <p class="erro-l" id="erroLogin" role="alert" style="margin-top:0"></p>
     <button class="btn cheio" type="submit" id="entrar">Entrar</button>
+    <p class="assinatura" style="margin:22px 0 0;padding:0"><a class="frdev" href="https://frdevbr.github.io/" target="_blank" rel="noopener">Desenvolvido por <span class="fr-selo" aria-hidden="true">FR<i></i></span><span class="fr-nome">FR <b>Dev</b></span></a></p>
   </form>
 </section>
 
@@ -282,6 +312,7 @@
     </div>
   </header>
   <main id="conteudo"></main>
+  <footer class="assinatura"><a class="frdev" href="https://frdevbr.github.io/" target="_blank" rel="noopener">Desenvolvido por <span class="fr-selo" aria-hidden="true">FR<i></i></span><span class="fr-nome">FR <b>Dev</b></span></a></footer>
   <nav class="navbaixo" id="navbaixo" role="tablist" aria-label="Seções">
   <button role="tab" data-aba="agendamentos" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Consultas</button>
   <button role="tab" data-aba="clinicas" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-5h5v5M12 8.5v4M10 10.5h4"/></svg>Clínicas</button>
@@ -311,7 +342,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var MESES_m = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   var TIPOS = [['texto','Texto curto'],['textoLongo','Texto longo'],['cpf','CPF'],['telefone','Telefone / WhatsApp'],['email','E-mail'],['numero','Número'],['selecao','Lista de opções']];
-  var CORES = [['11','Vermelho tomate','#D50000'],['4','Rosa flamingo','#E67C73'],['6','Laranja tangerina','#F4511E'],['5','Amarelo banana','#F6BF26'],['2','Verde sálvia','#33B679'],['10','Verde manjericão','#0B8043'],['7','Azul pavão','#039BE5'],['9','Azul mirtilo','#3F51B5'],['1','Lavanda','#7986CB'],['3','Uva','#8E24AA'],['8','Grafite','#616161']];
+  // Tons suaves, escolhidos para combinar com o vinho da marca (no Google Agenda continuam as cores dele)
+  var CORES = [['11','Vermelho','#B4424F'],['4','Rosa','#D4848E'],['6','Cobre','#C47A45'],['5','Mostarda','#C9A23A'],['2','Sálvia','#7FA88E'],['10','Verde','#3F7A5C'],['7','Azul','#4E93B5'],['9','Azul-escuro','#56649E'],['1','Lavanda','#8D93C6'],['3','Ameixa','#87508F'],['8','Grafite','#6E6769']];
 
   var $ = function (id) { return document.getElementById(id); };
   var token = null, dados = null, cfg = null, cfgOriginal = '', aba = 'agendamentos';
@@ -552,8 +584,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     h += '<div class="cal-barra"><div class="seg" role="group" aria-label="Modo de visualização">' +
       '<button type="button" data-modo="agenda" aria-pressed="' + (modo === 'agenda') + '">Agenda</button>' +
       '<button type="button" data-modo="lista" aria-pressed="' + (modo === 'lista') + '">Lista</button></div>' +
-      (modo === 'agenda' ? agendaBarra() : '<span style="flex:1"></span>') +
-      '<button class="btn sec mini" type="button" id="atualizar">Atualizar</button></div>';
+      (modo === 'agenda' && !movel() ? agendaBarra() : '<span style="flex:1"></span>') +
+      '<button class="redondo" type="button" id="atualizar" aria-label="Atualizar" title="Atualizar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4.5v5h-5"/></svg></button></div>';
     return h + (modo === 'agenda' ? agendaCorpo() : listaCorpo());
   }
 
@@ -596,16 +628,32 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     var H = 64, altura = (hFim - hIni) * H, agora = agoraFortaleza();
     function px(m) { return (m - hIni * 60) / 60 * H; }
 
-    var h = '<div class="legenda-cli">' + cfg.clinicas.filter(function (c) { return c.ativa; }).map(function (c) { return '<span><i style="background:' + hexCor(c.corAgenda) + '"></i>' + esc(c.nome) + '</span>'; }).join('') +
+    var legenda = '<div class="legenda-cli">' + cfg.clinicas.filter(function (c) { return c.ativa; }).map(function (c) { return '<span><i style="background:' + hexCor(c.corAgenda) + '"></i>' + esc(c.nome) + '</span>'; }).join('') +
       '<span><i style="background:repeating-linear-gradient(135deg,#DCD0D3 0 3px,#F8F4F5 3px 6px)"></i>Bloqueado</span></div>';
+    var h = movel() ? '' : legenda;
     if (movel()) {
+      var pm = ref.split('-');
+      h += '<div class="sem-nav"><span class="mes-t">' + MESES[+pm[1] - 1].charAt(0).toUpperCase() + MESES[+pm[1] - 1].slice(1) + ' de ' + pm[0] + '</span>' +
+        (ref !== dados.hoje ? '<button class="btn sec mini" type="button" id="calHoje">Hoje</button>' : '') +
+        '<button class="redondo" type="button" id="calAnt" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        '<button class="redondo" type="button" id="calProx" aria-label="Próxima semana"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
       h += '<div class="faixa-dias" role="group" aria-label="Dias da semana">';
       for (var k = 0; k < 7; k++) {
         var ds = addDias(semIni, k), cs = consultasDoDia(ds);
-        h += '<button type="button" data-dia="' + ds + '" aria-pressed="' + (ds === ref) + '" class="' + (ds === dados.hoje ? 'hoje' : '') + '" aria-label="' + dataLonga(ds) + ', ' + cs.length + (cs.length === 1 ? ' consulta' : ' consultas') + '">' +
+        var off = !faixasDoDia(ds).length && !cs.length;
+        h += '<button type="button" data-dia="' + ds + '" aria-pressed="' + (ds === ref) + '" class="' + (ds === dados.hoje ? 'hoje' : '') + (off ? ' off' : '') + '" aria-label="' + dataLonga(ds) + ', ' + cs.length + (cs.length === 1 ? ' consulta' : ' consultas') + '">' +
           DIAS_m[k] + '<b>' + (+ds.slice(8)) + '</b><span class="pts">' + cs.slice(0, 4).map(function (a) { return '<i style="--cor:' + corDe(a.clinica) + '"></i>'; }).join('') + '</span></button>';
       }
       h += '</div>';
+      var csDia = consultasDoDia(ref);
+      h += '<div class="dia-cab"><h2>' + dataLonga(ref) + (ref === dados.hoje ? ' (hoje)' : '') + '</h2><span>' + (csDia.length ? csDia.length + (csDia.length === 1 ? ' consulta' : ' consultas') : '') + '</span></div>';
+      if (!faixasDoDia(ref).length && !csDia.length && !bloqueiosDoDia(ref).length) {
+        var prox = '';
+        for (var j = 1; j <= 14 && !prox; j++) { var dj = addDias(ref, j); if (faixasDoDia(dj).length || consultasDoDia(dj).length) prox = dj; }
+        return h + '<div class="dia-vazio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 14.5l5 0"/></svg>' +
+          '<b>Sem atendimento</b><p>Nenhuma clínica tem horário neste dia.</p>' +
+          (prox ? '<button class="btn sec" type="button" data-dia="' + prox + '">Ver ' + DIAS[semana(prox)].toLowerCase() + ', ' + (+prox.slice(8)) + '/' + prox.slice(5, 7) + '</button>' : '') + '</div>' + legendaRodape(legenda);
+      }
     }
     h += '<div class="cal" style="--cols:' + dias.length + ';--hora:' + H + 'px">';
     if (!movel()) {
@@ -627,7 +675,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
         var cli = b.clinicaId ? (cfg.clinicas.filter(function (c) { return c.id === b.clinicaId; })[0] || {}).nome : '';
         col += '<div class="bloq" style="top:' + Math.max(0, a) + 'px;height:' + (Math.min(altura, z) - Math.max(0, a)) + 'px">' + esc(b.motivo || 'Bloqueado') + (cli ? ' (' + esc(cli) + ')' : '') + '</div>';
       });
-      if (!faixas.length && !cs.length && !bloqs.length) col += '<div class="folga">Sem atendimento</div>';
+      if (!faixas.length && !cs.length && !bloqs.length) col += '<div class="folga"><span>Sem atendimento</span></div>';
       cs.forEach(function (a) {
         var top = px(minutos(a.hora)), alt = Math.max(28, px(fimMin(a)) - top - 3);
         col += '<button type="button" class="ev" data-ficha="' + esc(a.codigo) + '" style="top:' + (top + 1) + 'px;height:' + alt + 'px;' + estiloCor(a.clinica) + '">' +
@@ -638,10 +686,12 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       h += col + '</div>';
     });
     h += '</div></div>';
+    if (movel()) return h + legendaRodape(legenda);
     var total = dias.reduce(function (n, ds) { return n + consultasDoDia(ds).length; }, 0);
-    h += '<p class="intro" style="margin-top:12px">' + (total ? total + (total === 1 ? ' consulta ' : ' consultas ') + (movel() ? 'neste dia.' : 'nesta semana.') : (movel() ? 'Nenhuma consulta neste dia.' : 'Nenhuma consulta nesta semana.')) + '</p>';
+    h += '<p class="intro" style="margin-top:12px">' + (total ? total + (total === 1 ? ' consulta nesta semana.' : ' consultas nesta semana.') : 'Nenhuma consulta nesta semana.') + '</p>';
     return h;
   }
+  function legendaRodape(l) { return l.replace('class="legenda-cli"', 'class="legenda-cli" style="margin:14px 2px 0"'); }
 
   function listaCorpo() {
     var hoje = dados.hoje;
@@ -859,11 +909,11 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     if ((a = t.getAttribute('data-ficha'))) { abrirFicha(a); return; }
     if ((a = t.getAttribute('data-modo'))) { modo = a; desenhar(); return; }
     if ((a = t.getAttribute('data-filtro'))) { filtro = a; desenhar(); return; }
-    if ((a = t.getAttribute('data-dia')) && t.closest('.faixa-dias')) { ref = a; desenhar(); return; }
+    if ((a = t.getAttribute('data-dia')) && (t.closest('.faixa-dias') || t.closest('.dia-vazio'))) { ref = a; desenhar(); return; }
     if (t.id === 'calAnt') { ref = addDias(ref, -7); desenhar(); return; }
     if (t.id === 'calProx') { ref = addDias(ref, 7); desenhar(); return; }
     if (t.id === 'calHoje') { ref = dados.hoje; desenhar(); return; }
-    if (t.id === 'atualizar') { t.disabled = true; t.textContent = 'Atualizando…'; atualizarConsultas(false).catch(function (er) { aviso(er.message, true); }).then(function () { desenhar(); }); return; }
+    if (t.id === 'atualizar') { t.disabled = true; t.classList.add('girando'); atualizarConsultas(false).catch(function (er) { aviso(er.message, true); }).then(function () { desenhar(); }); return; }
     if (t.id === 'lembrarTodos') { abrirLembretes(); return; }
     if (t.id === 'fecharBanner') { pref('bannerInstalar', 'fechado'); desenhar(); return; }
     if (t.id === 'instalarApp' && promptInstalar) { promptInstalar.prompt(); promptInstalar.userChoice.then(function () { promptInstalar = null; desenhar(); }); return; }

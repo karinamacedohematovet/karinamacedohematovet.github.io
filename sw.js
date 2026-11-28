@@ -1,6 +1,6 @@
 // Service worker do painel: deixa o app abrir rápido e funcionar mesmo com internet fraca.
 // Os dados das consultas sempre vêm da internet (nunca ficam guardados aqui).
-const VERSAO = 'agenda-v6';
+const VERSAO = 'agenda-v7';
 const ARQUIVOS = ['admin.html', 'config.js?v=2', 'logo-simbolo.png', 'icone-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {

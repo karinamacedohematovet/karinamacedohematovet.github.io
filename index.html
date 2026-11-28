@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=FRDev%20&display=swap" rel="stylesheet">
 <style>
   :root {
     --vinho: #722331;
@@ -233,6 +234,12 @@
   @keyframes pulsa { 50% { transform: scale(.86); opacity: .6; } }
 
   .rodape { text-align: center; color: var(--cinza-claro); font-size: 13px; margin-top: 26px; line-height: 1.7; }
+  .frdev { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; text-decoration: none; color: var(--cinza-claro); font-size: 12px; }
+  .frdev:hover .fr-nome { text-decoration: underline; }
+  .fr-selo { width: 22px; height: 22px; border-radius: 6px; background: var(--vinho); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 1px; font: 700 10px/1 'Space Grotesk', var(--sans); letter-spacing: -.04em; }
+  .fr-selo i { display: inline-block; width: 2px; height: 10px; border-radius: 1px; background: #E7B7BF; }
+  .fr-nome { font: 700 13px/1 'Space Grotesk', var(--sans); color: var(--tinta); letter-spacing: -.02em; }
+  .fr-nome b { color: var(--vinho); font-weight: 700; }
   .rodape img { width: 34px; height: auto; opacity: .75; display: block; margin: 0 auto 6px; }
   [tabindex="-1"]:focus { outline: none; }
 
@@ -346,6 +353,7 @@
   <footer class="rodape" id="rodape">
     <img src="logo-simbolo.png" alt="" width="240" height="226">
     <span id="rodapeTexto">Karina Macedo, médica veterinária<br>Hematologia veterinária especializada</span>
+    <br><a class="frdev" href="https://frdevbr.github.io/" target="_blank" rel="noopener">Desenvolvido por <span class="fr-selo" aria-hidden="true">FR<i></i></span><span class="fr-nome">FR <b>Dev</b></span></a>
   </footer>
 </main>
 
