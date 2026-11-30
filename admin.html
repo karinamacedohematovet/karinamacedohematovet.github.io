@@ -261,6 +261,21 @@
   .fr-nome { font: 700 13px/1 'Space Grotesk', var(--sans); color: var(--tinta); letter-spacing: -.02em; }
   .fr-nome b { color: var(--vinho); font-weight: 700; }
 
+  /* Exportar e retornos externos */
+  .exportar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+  .exportar span { font-size: 13px; color: var(--cinza); font-weight: 600; margin-right: 2px; }
+  .cli-cab .exportar { margin: 0; }
+  .chips-ex { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips-ex label { cursor: pointer; }
+  .chips-ex input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips-ex span { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--linha); background: #fff; font-weight: 600; font-size: 14px; }
+  .chips-ex input:checked + span { background: var(--vinho); border-color: var(--vinho); color: #fff; }
+  .chips-ex input:focus-visible + span { outline: 3px solid var(--vinho); outline-offset: 2px; }
+  .pronto-ret { border-color: var(--rosa-borda); background: #FFFBFB; }
+  .pronto-ret h3 { margin-bottom: 6px; }
+  .pronto-ret p { margin: 0; color: var(--cinza); }
+  .pronto-ret .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
   /* Navegação inferior no celular (jeito de app) */
   .navbaixo { display: none; }
   @media (max-width: 759px) {
@@ -268,8 +283,8 @@
     .barra .in { padding-bottom: 12px; }
     main { padding-bottom: 24px; }
     .assinatura { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-    .navbaixo { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: #fff; border-top: 1px solid var(--linha); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
-    .navbaixo button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 10.5px; font-weight: 600; color: var(--cinza-claro); cursor: pointer; }
+    .navbaixo { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: #fff; border-top: 1px solid var(--linha); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+    .navbaixo button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 10px; font-weight: 600; color: var(--cinza-claro); cursor: pointer; }
     .navbaixo svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .navbaixo button[aria-selected="true"] { color: var(--vinho); }
     .navbaixo button[aria-selected="true"] svg { stroke-width: 2.3; }
@@ -304,6 +319,7 @@
       </div>
       <nav class="abas" role="tablist" id="abas">
         <button role="tab" data-aba="agendamentos" aria-selected="true">Consultas</button>
+        <button role="tab" data-aba="retornos" aria-selected="false">Retornos</button>
         <button role="tab" data-aba="clinicas" aria-selected="false">Clínicas e horários</button>
         <button role="tab" data-aba="formulario" aria-selected="false">Formulário</button>
         <button role="tab" data-aba="bloqueios" aria-selected="false">Bloqueios</button>
@@ -315,6 +331,7 @@
   <footer class="assinatura"><a class="frdev" href="https://frdevbr.github.io/" target="_blank" rel="noopener">Desenvolvido por <span class="fr-selo" aria-hidden="true">FR<i></i></span><span class="fr-nome">FR <b>Dev</b></span></a></footer>
   <nav class="navbaixo" id="navbaixo" role="tablist" aria-label="Seções">
   <button role="tab" data-aba="agendamentos" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Consultas</button>
+  <button role="tab" data-aba="retornos" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg>Retornos</button>
   <button role="tab" data-aba="clinicas" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-5h5v5M12 8.5v4M10 10.5h4"/></svg>Clínicas</button>
   <button role="tab" data-aba="formulario" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Formulário</button>
   <button role="tab" data-aba="bloqueios" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>Bloqueios</button>
@@ -448,7 +465,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   $('abas').addEventListener('click', trocarAba);
   $('navbaixo').addEventListener('click', trocarAba);
   function desenhar() {
-    var f = { agendamentos: telaConsultas, clinicas: telaClinicas, formulario: telaFormulario, bloqueios: telaBloqueios, ajustes: telaAjustes }[aba];
+    var f = { agendamentos: telaConsultas, retornos: telaRetornos, clinicas: telaClinicas, formulario: telaFormulario, bloqueios: telaBloqueios, ajustes: telaAjustes }[aba];
     $('conteudo').innerHTML = f();
   }
   var larguraAnterior = window.innerWidth;
@@ -612,7 +629,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     return unidas;
   }
   function bloqueiosDoDia(ds) { return cfg.bloqueios.filter(function (b) { return ds >= b.dataInicio && ds <= (b.dataFim || b.dataInicio); }); }
-  function consultasDoDia(ds) { return dados.agendamentos.filter(function (a) { return a.data === ds && a.status !== 'Cancelado'; }); }
+  var EXTERNO = 'Atendimento externo';
+  function consultasDoDia(ds) { return dados.agendamentos.filter(function (a) { return a.data === ds && a.status !== 'Cancelado' && a.status !== EXTERNO; }); }
   function fimMin(a) { return a.fim ? minutos(a.fim) : minutos(a.hora) + (cfg.agenda.duracaoMin || 60); }
 
   function agendaCorpo() {
@@ -696,17 +714,20 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function listaCorpo() {
     var hoje = dados.hoje;
     var lista = dados.agendamentos.filter(function (a) {
+      if (a.status === EXTERNO) return false;
       if (filtroCli && a.clinica !== filtroCli) return false;
       return filtro === 'proximos' ? a.data >= hoje : a.data < hoje;
     });
     if (filtro === 'anteriores') lista = lista.slice().reverse();
+    listaVisivel = lista;
     var nomesCli = {}; dados.agendamentos.forEach(function (a) { nomesCli[a.clinica] = 1; }); cfg.clinicas.forEach(function (c) { nomesCli[c.nome] = 1; });
     var ativos = lista.filter(function (a) { return a.status !== 'Cancelado'; }).length;
     var h = '<div class="filtros"><div class="seg" role="group" aria-label="Período">' +
       '<button type="button" data-filtro="proximos" aria-pressed="' + (filtro === 'proximos') + '">Próximas</button>' +
       '<button type="button" data-filtro="anteriores" aria-pressed="' + (filtro === 'anteriores') + '">Anteriores</button></div>' +
       '<select id="filtroCli" aria-label="Clínica"><option value="">Todas as clínicas</option>' + Object.keys(nomesCli).map(function (n) { return '<option' + (filtroCli === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' +
-      '<a class="btn sec mini" target="_blank" rel="noopener" href="' + esc(dados.planilhaUrl) + '" style="margin-left:auto">Abrir planilha</a></div>';
+      '<a class="btn sec mini" target="_blank" rel="noopener" href="' + esc(dados.planilhaUrl) + '" style="margin-left:auto">Abrir planilha</a></div>' +
+      (lista.length ? barraExportar('lista', 'Exportar esta lista') : '');
     if (!lista.length) {
       return h + '<div class="vazio">' + (filtro === 'proximos' ? 'Nenhuma consulta marcada por enquanto. Quando alguém agendar pelo link, ela aparece aqui.' : 'Nenhuma consulta nos últimos 90 dias.') + '</div>';
     }
@@ -727,23 +748,24 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function abrirFicha(cod, confirmar) {
     var a = porCodigo(cod); if (!a) return;
     fichaAberta = cod;
-    var tel = telefoneTutor(a), cancel = a.status === 'Cancelado', animal = valor(a, 'animal');
+    var tel = telefoneTutor(a), cancel = a.status === 'Cancelado', animal = valor(a, 'animal'), ext = a.status === EXTERNO;
     var msg = 'Olá! Aqui é a ' + cfg.profissional.nome + '. Confirmo a consulta ' + (animal ? 'de ' + animal + ' ' : '') + 'em ' + dataCurta(a.data).slice(0, 5) + ', às ' + a.hora + ', na ' + a.clinica + '.';
     var criado = a.criadoEm.split(' ');
     var h = '<div class="ficha-topo" style="--cor:' + corDe(a.clinica) + '"><span class="tarja"></span><div><h2 id="dlgTitulo">' + esc(nomePaciente(a)) + (a.tipo === 'Retorno' ? '<span class="selo ret">Retorno</span>' : '') + (cancel ? '<span class="selo">Cancelada</span>' : '') + '</h2>' +
-      '<p>' + esc(dataLonga(a.data)) + ', ' + esc(a.hora) + ' às ' + esc(a.fim) + '<br>' + esc(a.clinica) + '</p></div>' +
+      '<p>' + esc(dataLonga(a.data)) + (ext ? '' : ', ' + esc(a.hora) + ' às ' + esc(a.fim)) + '<br>' + esc(a.clinica) + (ext ? ' (atendimento fora da agenda)' : '') + '</p></div>' +
       '<button type="button" class="fechar" data-fechar="1" aria-label="Fechar">×</button></div>' +
       '<dl>' + Object.keys(a.dados).filter(function (k) { return a.dados[k]; }).map(function (k) { return '<dt>' + esc(k.trim()) + '</dt><dd>' + esc(a.dados[k]) + '</dd>'; }).join('') +
       (cancel && a.presenca ? '<dt>Cancelamento</dt><dd>' + esc(a.presenca) + '</dd>' : '') +
-      (!cancel ? '<dt>Presença</dt><dd>' + (a.presenca ? '<span class="estado ok">✓ ' + esc(a.presenca.replace(/^Confirmada /, 'Confirmada ')) + '</span>' : 'Ainda não confirmada') + '</dd>' +
+      (!cancel && !ext ? '<dt>Presença</dt><dd>' + (a.presenca ? '<span class="estado ok">✓ ' + esc(a.presenca.replace(/^Confirmada /, 'Confirmada ')) + '</span>' : 'Ainda não confirmada') + '</dd>' +
         '<dt>Lembrete</dt><dd>' + (a.lembrete ? esc(a.lembrete) : 'Não enviado') + '</dd>' : '') +
       '<dt>Código</dt><dd>' + esc(a.codigo) + '</dd><dt>Agendada em</dt><dd>' + esc((criado[0] || '').split('-').reverse().join('/') + ' ' + (criado[1] || '')) + '</dd></dl>' +
       blocoRetorno(a) +
+      barraExportar('ficha:' + a.codigo, 'Exportar ficha') +
       '<div class="ficha-acts">' +
-      (tel && !cancel && a.data >= dados.hoje ? '<a class="btn zap" target="_blank" rel="noopener" data-lembrar="' + esc(a.codigo) + '" href="' + esc(linkLembrete(a)) + '">Enviar lembrete pelo WhatsApp</a>' : '') +
+      (tel && !cancel && !ext && a.data >= dados.hoje ? '<a class="btn zap" target="_blank" rel="noopener" data-lembrar="' + esc(a.codigo) + '" href="' + esc(linkLembrete(a)) + '">Enviar lembrete pelo WhatsApp</a>' : '') +
       (tel && !cancel ? '<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(msg) + '">Conversar com o tutor</a>' : '') +
-      (!cancel && a.data >= dados.hoje ? '<button class="btn sec" type="button" data-presenca="' + esc(a.codigo) + '"' + (a.presenca ? ' data-desfazer="1">Desmarcar presença confirmada' : '>Marcar presença confirmada') + '</button>' : '') +
-      (!cancel && a.data >= dados.hoje ? (confirmar
+      (!cancel && !ext && a.data >= dados.hoje ? '<button class="btn sec" type="button" data-presenca="' + esc(a.codigo) + '"' + (a.presenca ? ' data-desfazer="1">Desmarcar presença confirmada' : '>Marcar presença confirmada') + '</button>' : '') +
+      (!cancel && !ext && a.data >= dados.hoje ? (confirmar
         ? '<div class="confirma">Cancelar esta consulta? O horário volta a ficar livre para agendamento.<div><button class="btn perigo mini" type="button" data-sim="' + esc(a.codigo) + '">Sim, cancelar</button><button class="txtbtn" type="button" data-nao="' + esc(a.codigo) + '">Voltar</button></div></div>'
         : '<button class="txtbtn perigo" type="button" data-cancelar="' + esc(a.codigo) + '">Cancelar consulta</button>') : '') +
       '</div>';
@@ -754,6 +776,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function reabrir(cod) { if (fichaAberta === 'lembretes') abrirLembretes(); else abrirFicha(cod); if (aba === 'agendamentos') desenhar(); }
   $('dlg').addEventListener('click', function (e) {
     if (e.target === $('dlg')) { $('dlg').close(); return; }
+    var ex = e.target.closest('[data-exp]');
+    if (ex) { exportar(ex.getAttribute('data-exp'), ex.getAttribute('data-alvo'), ex); return; }
     var ab = e.target.closest('[data-abrir]');
     if (ab) { abrirFicha(ab.getAttribute('data-abrir')); return; }
     var rz = e.target.closest('[data-retorno-zap]');
@@ -789,6 +813,256 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       }).catch(function (er) { aviso(er.message, true); abrirFicha(cod, true); });
     }
   });
+
+
+  /* ---------- Retornos de atendimentos fora da agenda ---------- */
+  var extForm = { cli: '', data: '', v: {} }, extRes = null, listaVisivel = [];
+  function mascaraTel(v) { var d = v.replace(/\D/g, '').slice(0, 11); if (d.length <= 2) return d.length ? '(' + d : ''; if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2); if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); }
+  function mascaraCpf(v) { var d = v.replace(/\D/g, '').slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
+  function obrigExterno(f) { var tel = cfg.campos.filter(function (c) { return c.tipo === 'telefone' && c.ativo; })[0]; return f.id === 'tutor' || f.id === 'animal' || (tel && f.id === tel.id); }
+  function camposExterno() { return cfg.campos.filter(function (c) { return c.ativo && c.tipo !== 'textoLongo'; }); }
+  function lerFormExterno(t) {
+    if ($('exErro')) $('exErro').textContent = '';
+    if (t.name === 'exCli') extForm.cli = t.value;
+    else if (t.id === 'exData') extForm.data = t.value;
+    else if (t.getAttribute('data-ex')) {
+      var f = cfg.campos.filter(function (c) { return c.id === t.getAttribute('data-ex'); })[0];
+      if (f && f.tipo === 'telefone' && t.type !== 'radio') t.value = mascaraTel(t.value);
+      if (f && f.tipo === 'cpf') t.value = mascaraCpf(t.value);
+      extForm.v[t.getAttribute('data-ex')] = t.value;
+    }
+  }
+  function situacaoRet(a) {
+    var marcado = dados.agendamentos.filter(function (x) { return x.origem === a.codigo && x.status !== 'Cancelado'; })[0];
+    if (marcado) return { tipo: 'agendado', marcado: marcado };
+    if (dados.hoje > a.prazoRetorno) return { tipo: 'expirado' };
+    return { tipo: 'aberto' };
+  }
+  function externos() { return dados.agendamentos.filter(function (a) { return a.status === EXTERNO; }).sort(function (a, b) { return (b.data + b.criadoEm).localeCompare(a.data + a.criadoEm); }); }
+  function acoesRetorno(a) {
+    var tel = telefoneTutor(a), email = emailTutorDe(a);
+    return (tel ? '<a class="btn zap mini" target="_blank" rel="noopener" data-retorno-zap="' + esc(a.codigo) + '" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(msgRetorno(a)) + '">WhatsApp</a>' : '') +
+      (email ? '<button class="btn sec mini" type="button" data-retorno-email="' + esc(a.codigo) + '">E-mail</button>' : '');
+  }
+  function telaRetornos() {
+    var dias = cfg.agenda.retornoDias || 30;
+    var h = '<p class="intro">Para pacientes atendidos fora da agenda online. Preencha os dados, gere o link e envie ao tutor: ele marca o retorno na mesma clínica do atendimento, em até ' + dias + ' dias.</p>';
+    var feito = extRes && porCodigo(extRes);
+    if (feito) {
+      h += '<section class="bloco pronto-ret"><h3>Link pronto para ' + esc(valor(feito, 'animal') || 'o paciente') + '</h3>' +
+        '<p>Retorno na ' + esc(feito.clinica) + ' até <b>' + DIAS[semana(feito.prazoRetorno)].toLowerCase() + ', ' + dataCurtaS(feito.prazoRetorno) + '</b>. Envie agora para o tutor:</p>' +
+        '<div class="acts">' + acoesRetorno(feito) + '<button class="btn sec mini" type="button" id="exCopiar" data-cod="' + esc(feito.codigo) + '">Copiar link</button></div>' +
+        (feito.retorno && /enviado/.test(feito.retorno) ? '<p style="margin-top:10px"><span class="estado lembrado">' + esc(feito.retorno) + '</span></p>' : '') +
+        '<button class="txtbtn" type="button" id="exNovo" style="margin-top:10px">+ Enviar outro retorno</button></section>';
+    } else {
+      if (!extForm.data) extForm.data = dados.hoje;
+      var ativas = cfg.clinicas.filter(function (c) { return c.ativa; });
+      if (!extForm.cli && ativas.length === 1) extForm.cli = ativas[0].id;
+      h += '<section class="bloco" id="exForm"><h3 style="margin-bottom:14px">Novo retorno</h3>' +
+        '<div class="c" style="font-weight:600;font-size:13.5px;margin-bottom:6px">Clínica do atendimento</div><div class="chips-ex">' +
+        ativas.map(function (c) { return '<label><input type="radio" name="exCli" value="' + esc(c.id) + '"' + (extForm.cli === c.id ? ' checked' : '') + '><span>' + esc(c.nome) + '</span></label>'; }).join('') + '</div>' +
+        '<label class="c" style="max-width:260px;margin-top:14px">Data do atendimento<input type="date" id="exData" max="' + dados.hoje + '" min="' + addDias(dados.hoje, -dias) + '" value="' + esc(extForm.data) + '"></label>' +
+        '<div class="g2">' + camposExterno().map(function (f) {
+          var v = extForm.v[f.id] || '', opc = obrigExterno(f) ? '' : ' <span style="font-weight:400;color:var(--cinza-claro)">(opcional)</span>';
+          if (f.tipo === 'selecao') {
+            return '<div class="c" style="margin:0 0 14px"><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">' + esc(f.rotulo) + opc + '</div><div class="chips-ex">' + f.opcoes.map(function (o) {
+              return '<label><input type="radio" name="ex_' + esc(f.id) + '" data-ex="' + esc(f.id) + '" value="' + esc(o) + '"' + (v === o ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') + '</div></div>';
+          }
+          var tipo = { telefone: 'tel', email: 'email', cpf: 'text', numero: 'text' }[f.tipo] || 'text';
+          var modo = { telefone: ' inputmode="tel"', cpf: ' inputmode="numeric"', numero: ' inputmode="decimal"' }[f.tipo] || '';
+          return '<label class="c">' + esc(f.rotulo) + opc + '<input type="' + tipo + '"' + modo + ' data-ex="' + esc(f.id) + '" value="' + esc(v) + '" maxlength="' + (f.tipo === 'cpf' ? 14 : 120) + '"></label>';
+        }).join('') + '</div>' +
+        '<p class="erro-l" id="exErro"></p><button class="btn" type="button" id="exGerar">Gerar link de retorno</button></section>';
+    }
+    var lista = externos();
+    h += '<section class="bloco"><div class="cli-cab" style="margin-bottom:6px"><h3>Retornos enviados</h3>' + (lista.length ? barraExportar('retornos', 'Exportar') : '') + '</div>';
+    if (!lista.length) h += '<p style="color:var(--cinza);margin:6px 0 0">Nenhum retorno de atendimento externo ainda.</p>';
+    lista.forEach(function (a) {
+      var sit = situacaoRet(a);
+      var estado = sit.tipo === 'agendado' ? '<span class="estado ok">Agendado: ' + dataCurtaS(sit.marcado.data) + ' às ' + esc(sit.marcado.hora) + '</span>'
+        : sit.tipo === 'expirado' ? '<span class="estado pend">Prazo encerrado em ' + dataCurtaS(a.prazoRetorno) + '</span>'
+        : '<span class="estado lembrado">Aguardando, até ' + dataCurtaS(a.prazoRetorno) + '</span>';
+      h += '<div class="lem"><span class="h" style="font-size:13px">' + dataCurtaS(a.data) + '</span><div class="q"><b>' + esc(nomePaciente(a)) + '</b><span>' + esc(a.clinica) + (valor(a, 'tutor') ? ', ' + esc(valor(a, 'tutor')) : '') + '</span><br>' + estado + '</div>' +
+        '<div class="acts">' + (sit.tipo === 'aberto' ? acoesRetorno(a) : '') + '<button class="btn sec mini" type="button" data-abrir="' + esc(a.codigo) + '">Ficha</button></div></div>';
+    });
+    return h + '</section>';
+  }
+  function gerarRetornoExterno(btn) {
+    var erro = '';
+    if (!extForm.cli) erro = 'Escolha a clínica do atendimento.';
+    else if (!extForm.data) erro = 'Informe a data do atendimento.';
+    else camposExterno().some(function (f) { if (obrigExterno(f) && !String(extForm.v[f.id] || '').trim()) { erro = 'Preencha: ' + f.rotulo + '.'; return true; } });
+    if (erro) { $('exErro').textContent = erro; return; }
+    $('exErro').textContent = ''; btn.disabled = true; btn.textContent = 'Gerando…';
+    api({ acao: 'adminRetornoExterno', clinicaId: extForm.cli, data: extForm.data, dados: extForm.v }).then(function (r) {
+      if (!r.ok) throw new Error(r.erro);
+      dados.agendamentos.push(r.agendamento); extRes = r.agendamento.codigo; desenhar(); window.scrollTo(0, 0);
+    }).catch(function (er) { $('exErro').textContent = er.message; btn.disabled = false; btn.textContent = 'Gerar link de retorno'; });
+  }
+
+  /* ---------- Exportar (PDF, Word, Excel) ---------- */
+  var scripts = {};
+  function carregarScript(src) {
+    if (!scripts[src]) scripts[src] = new Promise(function (ok, falha) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { falha(new Error('Não foi possível carregar o exportador. Verifique a internet.')); }; document.head.appendChild(s); });
+    return scripts[src];
+  }
+  function barraExportar(alvo, rotulo) {
+    return '<div class="exportar"><span>' + rotulo + '</span>' + ['pdf', 'word', 'excel'].map(function (f) {
+      return '<button type="button" class="btn sec mini" data-exp="' + f + '" data-alvo="' + esc(alvo) + '">' + { pdf: 'PDF', word: 'Word', excel: 'Excel' }[f] + '</button>'; }).join('') + '</div>';
+  }
+  function situacaoTexto(a) {
+    if (a.status === EXTERNO) return 'Atendimento externo';
+    if (a.status === 'Cancelado') return /tutor/.test(a.presenca || '') ? 'Cancelada pelo tutor' : 'Cancelada';
+    return a.presenca ? 'Presença confirmada' : 'Agendada';
+  }
+  function linhaExport(a) {
+    var o = { 'Código': a.codigo, 'Tipo': a.status === EXTERNO ? 'Atendimento externo' : (a.tipo || 'Consulta'), 'Situação': situacaoTexto(a), 'Clínica': a.clinica, 'Data': dataCurta(a.data), 'Hora': a.hora || '', 'Término': a.fim || '' };
+    var vistos = {};
+    cfg.campos.forEach(function (c) { vistos[c.rotulo] = 1; o[c.rotulo] = a.dados[c.rotulo] || a.dados[c.rotulo + ' '] || ''; });
+    Object.keys(a.dados).forEach(function (k) { if (!vistos[k] && !vistos[k.trim()]) o[k.trim()] = a.dados[k]; });
+    if (a.status !== EXTERNO) { o['Presença'] = a.presenca || ''; o['Lembrete'] = a.lembrete || ''; }
+    if (a.tipo === 'Retorno') o['Retorno da consulta'] = a.origem || '';
+    else { o['Retorno'] = a.retorno || ''; o['Prazo do retorno'] = a.prazoRetorno ? dataCurta(a.prazoRetorno) : ''; }
+    var c = String(a.criadoEm || '').split(' ');
+    o['Registrado em'] = c[0] ? dataCurta(c[0]) + (c[1] ? ' ' + c[1] : '') : '';
+    return o;
+  }
+  function itensDoAlvo(alvo) {
+    if (alvo.indexOf('ficha:') === 0) { var a = porCodigo(alvo.slice(6)); return { itens: [a], titulo: 'Ficha ' + (a.tipo === 'Retorno' ? 'do retorno' : a.status === EXTERNO ? 'do atendimento' : 'da consulta'), nome: 'Ficha - ' + (valor(a, 'animal') || a.codigo) + ' - ' + a.data, ficha: true }; }
+    if (alvo === 'retornos') return { itens: externos(), titulo: 'Retornos de atendimentos externos', nome: 'Retornos - ' + dados.hoje };
+    return { itens: listaVisivel, titulo: 'Consultas ' + (filtro === 'proximos' ? 'próximas' : 'anteriores') + (filtroCli ? ' - ' + filtroCli : ''), nome: 'Consultas ' + (filtro === 'proximos' ? 'proximas' : 'anteriores') + (filtroCli ? ' ' + filtroCli : '') + ' - ' + dados.hoje };
+  }
+  function nomeArquivo(n) { return n.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w .-]+/g, '').trim(); }
+  function quandoGerado() { var a = agoraFortaleza(); return dataCurta(a.data) + ' às ' + String(Math.floor(a.min / 60)).padStart(2, '0') + ':' + String(a.min % 60).padStart(2, '0'); }
+  function entregar(blob, nome) {
+    var arq;
+    try { arq = new File([blob], nome, { type: blob.type }); } catch (e) { arq = null; }
+    if (arq && movel() && navigator.canShare && navigator.canShare({ files: [arq] })) {
+      return navigator.share({ files: [arq], title: nome }).catch(function (e) { if (e && e.name !== 'AbortError') baixar(blob, nome); });
+    }
+    baixar(blob, nome);
+    return Promise.resolve();
+  }
+  function baixar(blob, nome) {
+    var url = URL.createObjectURL(blob), l = document.createElement('a');
+    l.href = url; l.download = nome; document.body.appendChild(l); l.click();
+    setTimeout(function () { URL.revokeObjectURL(url); l.remove(); }, 4000);
+  }
+  var COLS_LISTA = ['Data', 'Hora', 'Clínica', 'Paciente', 'Tutor', 'WhatsApp', 'Situação'];
+  function linhaResumo(a) {
+    var e = linhaExport(a), tel = cfg.campos.filter(function (c) { return c.tipo === 'telefone'; })[0];
+    return { 'Data': e['Data'], 'Hora': e['Hora'] || '-', 'Clínica': a.clinica, 'Paciente': nomePaciente(a) + (a.tipo === 'Retorno' ? ' (retorno)' : ''), 'Tutor': valor(a, 'tutor'), 'WhatsApp': tel ? (a.dados[tel.rotulo] || '') : '', 'Situação': e['Situação'] };
+  }
+  function exportar(formato, alvo, btn) {
+    var dadosAlvo = itensDoAlvo(alvo);
+    if (!dadosAlvo.itens.length) { aviso('Não há nada para exportar.', true); return; }
+    var texto = btn.textContent; btn.disabled = true; btn.textContent = '…';
+    var fim = function () { btn.disabled = false; btn.textContent = texto; };
+    var tarefa = formato === 'excel' ? exportarExcel(dadosAlvo) : formato === 'word' ? exportarWord(dadosAlvo) : exportarPdf(dadosAlvo);
+    tarefa.then(function () { fim(); }).catch(function (er) { fim(); aviso(er.message || 'Não foi possível exportar.', true); });
+  }
+  function exportarExcel(d) {
+    return carregarScript('vendor/xlsx.mini.min.js').then(function () {
+      var linhas = d.itens.map(linhaExport);
+      var cab = []; linhas.forEach(function (l) { Object.keys(l).forEach(function (k) { if (cab.indexOf(k) < 0) cab.push(k); }); });
+      var ws = XLSX.utils.json_to_sheet(linhas, { header: cab });
+      ws['!cols'] = cab.map(function (k) { return { wch: Math.min(40, Math.max(k.length, ...linhas.map(function (l) { return String(l[k] || '').length; })) + 2) }; });
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, d.ficha ? 'Ficha' : 'Consultas');
+      var buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      return entregar(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nomeArquivo(d.nome) + '.xlsx');
+    });
+  }
+  function exportarWord(d) {
+    var p = cfg.profissional, css = 'body{font-family:Calibri,Arial,sans-serif;color:#2B2628;font-size:11pt}h1{font-family:Georgia,serif;color:#722331;font-weight:normal;font-size:20pt;margin:0 0 2pt}' +
+      '.sub{color:#5E585A;margin:0 0 14pt}table{border-collapse:collapse;width:100%}th{background:#722331;color:#fff;text-align:left;padding:5pt 6pt;font-size:10pt}' +
+      'td{border-bottom:1px solid #E8DFE1;padding:5pt 6pt;vertical-align:top;font-size:10pt}td.k{color:#5E585A;width:34%}.rod{color:#8D8688;font-size:8.5pt;margin-top:16pt}';
+    var corpo = '<h1>' + esc(d.titulo) + '</h1><p class="sub">' + esc(p.nome) + (p.crmv ? ', ' + esc(p.crmv) : '') + (p.titulo ? '<br>' + esc(p.titulo) : '') + '</p>';
+    if (d.ficha) {
+      var l = linhaExport(d.itens[0]);
+      corpo += '<table>' + Object.keys(l).filter(function (k) { return l[k]; }).map(function (k) { return '<tr><td class="k">' + esc(k) + '</td><td><b>' + esc(l[k]) + '</b></td></tr>'; }).join('') + '</table>';
+    } else {
+      corpo += '<table><tr>' + COLS_LISTA.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>' +
+        d.itens.map(function (a) { var r = linhaResumo(a); return '<tr>' + COLS_LISTA.map(function (c) { return '<td>' + esc(r[c]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' +
+        '<p class="rod">' + d.itens.length + ' registro(s). Para todos os campos, exporte em Excel.</p>';
+    }
+    corpo += '<p class="rod">Gerado em ' + quandoGerado() + ' pela agenda online. Contém dados pessoais: guarde e compartilhe com cuidado.</p>';
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(d.titulo) + '</title><style>' + css +
+      (d.ficha ? '' : '@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1.5cm}') + '</style></head><body>' + corpo + '</body></html>';
+    return entregar(new Blob(['﻿' + html], { type: 'application/msword' }), nomeArquivo(d.nome) + '.doc');
+  }
+  // Logo leve para o PDF: redesenha em fundo branco e converte para JPEG (de ~500 KB para ~30 KB)
+  function imagemBase64(src) {
+    return new Promise(function (ok) {
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement('canvas'); c.width = 600; c.height = Math.round(600 * img.naturalHeight / img.naturalWidth);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL('image/jpeg', 0.9));
+      };
+      img.onerror = function () { ok(null); };
+      img.src = src;
+    });
+  }
+  function exportarPdf(d) {
+    return Promise.all([carregarScript('vendor/jspdf.umd.min.js'), imagemBase64('logo-horizontal.png')]).then(function (res) {
+      var logo = res[1], J = window.jspdf.jsPDF;
+      var doc = new J({ orientation: d.ficha ? 'portrait' : 'landscape', unit: 'mm', format: 'a4' });
+      var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 16, y = M;
+      var vinho = [114, 35, 49], cinza = [94, 88, 90], linha = [232, 223, 225];
+      function cabecalho() {
+        if (logo) { try { doc.addImage(logo, 'JPEG', M, M - 2, 54, 54 * 180 / 760); } catch (e) { } }
+        doc.setTextColor.apply(doc, cinza); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+        doc.text('Gerado em ' + quandoGerado(), W - M, M + 4, { align: 'right' });
+        y = M + 20;
+      }
+      function rodape() {
+        var n = doc.internal.getNumberOfPages();
+        for (var i = 1; i <= n; i++) {
+          doc.setPage(i); doc.setDrawColor.apply(doc, linha); doc.line(M, H - 12, W - M, H - 12);
+          doc.setFontSize(8); doc.setTextColor(141, 134, 136);
+          doc.text(cfg.profissional.nome + (cfg.profissional.crmv ? ', ' + cfg.profissional.crmv : '') + '   ·   Contém dados pessoais', M, H - 7);
+          doc.text('Página ' + i + ' de ' + n, W - M, H - 7, { align: 'right' });
+        }
+      }
+      cabecalho();
+      doc.setFont('times', 'normal'); doc.setFontSize(20); doc.setTextColor.apply(doc, vinho); doc.text(d.titulo, M, y); y += 9;
+      if (d.ficha) {
+        var a = d.itens[0], l = linhaExport(a);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, cinza);
+        doc.text(dataLonga(a.data) + (a.hora ? ', ' + a.hora + ' às ' + a.fim : '') + '  ·  ' + a.clinica, M, y); y += 8;
+        Object.keys(l).filter(function (k) { return l[k]; }).forEach(function (k) {
+          var val = doc.splitTextToSize(String(l[k]), W - M * 2 - 58);
+          var alt = Math.max(1, val.length) * 5 + 4;
+          if (y + alt > H - 18) { doc.addPage(); cabecalho(); }
+          doc.setDrawColor.apply(doc, linha); doc.line(M, y + alt - 1.5, W - M, y + alt - 1.5);
+          doc.setFontSize(9.5); doc.setTextColor.apply(doc, cinza); doc.setFont('helvetica', 'normal'); doc.text(k, M, y + 4);
+          doc.setTextColor(43, 38, 40); doc.setFont('helvetica', 'bold'); doc.text(val, M + 58, y + 4);
+          y += alt;
+        });
+      } else {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, cinza);
+        doc.text(d.itens.length + ' registro(s). Para todos os campos, exporte em Excel.', M, y); y += 7;
+        var larg = [22, 14, 26, 56, 56, 34, 0]; larg[6] = W - M * 2 - larg.slice(0, 6).reduce(function (s, v) { return s + v; }, 0);
+        function cab() {
+          doc.setFillColor.apply(doc, vinho); doc.rect(M, y, W - M * 2, 8, 'F');
+          doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+          var x = M; COLS_LISTA.forEach(function (c, i) { doc.text(c, x + 2, y + 5.4); x += larg[i]; }); y += 8;
+        }
+        cab();
+        d.itens.forEach(function (a, n) {
+          var r = linhaResumo(a), celulas = COLS_LISTA.map(function (c, i) { return doc.splitTextToSize(String(r[c] || ''), larg[i] - 4); });
+          var alt = Math.max.apply(null, celulas.map(function (c) { return c.length; })) * 4.4 + 3.6;
+          if (y + alt > H - 18) { doc.addPage(); cabecalho(); cab(); }
+          if (n % 2) { doc.setFillColor(248, 244, 245); doc.rect(M, y, W - M * 2, alt, 'F'); }
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(43, 38, 40);
+          var x = M; celulas.forEach(function (c, i) { doc.text(c, x + 2, y + 4.8); x += larg[i]; });
+          y += alt;
+        });
+      }
+      rodape();
+      return entregar(doc.output('blob'), nomeArquivo(d.nome) + '.pdf');
+    });
+  }
 
   /* ---------- Clínicas e horários ---------- */
   function telaClinicas() {
@@ -915,6 +1189,20 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     if (t.id === 'calHoje') { ref = dados.hoje; desenhar(); return; }
     if (t.id === 'atualizar') { t.disabled = true; t.classList.add('girando'); atualizarConsultas(false).catch(function (er) { aviso(er.message, true); }).then(function () { desenhar(); }); return; }
     if (t.id === 'lembrarTodos') { abrirLembretes(); return; }
+    if ((a = t.getAttribute('data-exp'))) { exportar(a, t.getAttribute('data-alvo'), t); return; }
+    if ((a = t.getAttribute('data-retorno-zap'))) { var cz = a; marcar(cz, 'retorno', true).then(function () { desenhar(); }).catch(function (er) { aviso(er.message, true); }); return; }
+    if ((a = t.getAttribute('data-retorno-email'))) {
+      var ce = a; t.disabled = true; t.textContent = 'Enviando…';
+      api({ acao: 'adminEnviarRetorno', codigo: ce }).then(function (r) {
+        if (!r.ok) throw new Error(r.erro);
+        porCodigo(ce).retorno = r.valor; desenhar(); aviso('Link do retorno enviado para ' + r.email + '.');
+      }).catch(function (er) { aviso(er.message, true); desenhar(); });
+      return;
+    }
+    if (t.id === 'exCopiar') { var lr = porCodigo(t.getAttribute('data-cod')).linkRetorno; try { navigator.clipboard.writeText(lr); aviso('Link copiado.'); } catch (er) { aviso(lr); } return; }
+    if (t.id === 'exNovo') { extRes = null; extForm = { cli: extForm.cli, data: dados.hoje, v: {} }; desenhar(); return; }
+    if (t.id === 'exGerar') { gerarRetornoExterno(t); return; }
+    if ((a = t.getAttribute('data-abrir'))) { abrirFicha(a); return; }
     if (t.id === 'fecharBanner') { pref('bannerInstalar', 'fechado'); desenhar(); return; }
     if (t.id === 'instalarApp' && promptInstalar) { promptInstalar.prompt(); promptInstalar.userChoice.then(function () { promptInstalar = null; desenhar(); }); return; }
 
@@ -948,6 +1236,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   });
   function edicao(e, mudou) {
     var t = e.target;
+    if (t.closest && t.closest('#exForm')) { lerFormExterno(t); return; }
     if (t.id === 'filtroCli') { if (mudou) { filtroCli = t.value; desenhar(); } return; }
     if (t.hasAttribute('data-k')) {
       var k = t.getAttribute('data-k');
