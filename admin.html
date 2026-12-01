@@ -758,13 +758,14 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       (cancel && a.presenca ? '<dt>Cancelamento</dt><dd>' + esc(a.presenca) + '</dd>' : '') +
       (!cancel && !ext ? '<dt>Presença</dt><dd>' + (a.presenca ? '<span class="estado ok">✓ ' + esc(a.presenca.replace(/^Confirmada /, 'Confirmada ')) + '</span>' : 'Ainda não confirmada') + '</dd>' +
         '<dt>Lembrete</dt><dd>' + (a.lembrete ? esc(a.lembrete) : 'Não enviado') + '</dd>' : '') +
-      '<dt>Código</dt><dd>' + esc(a.codigo) + '</dd><dt>Agendada em</dt><dd>' + esc((criado[0] || '').split('-').reverse().join('/') + ' ' + (criado[1] || '')) + '</dd></dl>' +
+      '<dt>Código</dt><dd>' + esc(a.codigo) + '</dd><dt>' + (ext ? 'Registrado em' : 'Agendada em') + '</dt><dd>' + esc((criado[0] || '').split('-').reverse().join('/') + ' ' + (criado[1] || '')) + '</dd></dl>' +
       blocoRetorno(a) +
       barraExportar('ficha:' + a.codigo, 'Exportar ficha') +
       '<div class="ficha-acts">' +
       (tel && !cancel && !ext && a.data >= dados.hoje ? '<a class="btn zap" target="_blank" rel="noopener" data-lembrar="' + esc(a.codigo) + '" href="' + esc(linkLembrete(a)) + '">Enviar lembrete pelo WhatsApp</a>' : '') +
       (tel && !cancel ? '<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(msg) + '">Conversar com o tutor</a>' : '') +
       (!cancel && !ext && a.data >= dados.hoje ? '<button class="btn sec" type="button" data-presenca="' + esc(a.codigo) + '"' + (a.presenca ? ' data-desfazer="1">Desmarcar presença confirmada' : '>Marcar presença confirmada') + '</button>' : '') +
+      (ext ? (confirmar ? confirmaExcluir(a) : '<button class="txtbtn perigo" type="button" data-excluir-ficha="' + esc(a.codigo) + '">Excluir este retorno</button>') : '') +
       (!cancel && !ext && a.data >= dados.hoje ? (confirmar
         ? '<div class="confirma">Cancelar esta consulta? O horário volta a ficar livre para agendamento.<div><button class="btn perigo mini" type="button" data-sim="' + esc(a.codigo) + '">Sim, cancelar</button><button class="txtbtn" type="button" data-nao="' + esc(a.codigo) + '">Voltar</button></div></div>'
         : '<button class="txtbtn perigo" type="button" data-cancelar="' + esc(a.codigo) + '">Cancelar consulta</button>') : '') +
@@ -776,6 +777,12 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function reabrir(cod) { if (fichaAberta === 'lembretes') abrirLembretes(); else abrirFicha(cod); if (aba === 'agendamentos') desenhar(); }
   $('dlg').addEventListener('click', function (e) {
     if (e.target === $('dlg')) { $('dlg').close(); return; }
+    var xf = e.target.closest('[data-excluir-ficha]');
+    if (xf) { abrirFicha(xf.getAttribute('data-excluir-ficha'), true); return; }
+    var xs = e.target.closest('[data-excluir-sim]');
+    if (xs) { excluirExterno(xs.getAttribute('data-excluir-sim'), xs, function () { $('dlg').close(); desenhar(); }); return; }
+    var xn = e.target.closest('[data-excluir-nao]');
+    if (xn) { abrirFicha(fichaAberta); return; }
     var ex = e.target.closest('[data-exp]');
     if (ex) { exportar(ex.getAttribute('data-exp'), ex.getAttribute('data-alvo'), ex); return; }
     var ab = e.target.closest('[data-abrir]');
@@ -816,7 +823,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
 
 
   /* ---------- Retornos de atendimentos fora da agenda ---------- */
-  var extForm = { cli: '', data: '', v: {} }, extRes = null, listaVisivel = [];
+  var extForm = { cli: '', data: '', v: {} }, extRes = null, listaVisivel = [], extExcluir = null;
   function mascaraTel(v) { var d = v.replace(/\D/g, '').slice(0, 11); if (d.length <= 2) return d.length ? '(' + d : ''; if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2); if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); }
   function mascaraCpf(v) { var d = v.replace(/\D/g, '').slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
   function obrigExterno(f) { var tel = cfg.campos.filter(function (c) { return c.tipo === 'telefone' && c.ativo; })[0]; return f.id === 'tutor' || f.id === 'animal' || (tel && f.id === tel.id); }
@@ -883,9 +890,24 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
         : sit.tipo === 'expirado' ? '<span class="estado pend">Prazo encerrado em ' + dataCurtaS(a.prazoRetorno) + '</span>'
         : '<span class="estado lembrado">Aguardando, até ' + dataCurtaS(a.prazoRetorno) + '</span>';
       h += '<div class="lem"><span class="h" style="font-size:13px">' + dataCurtaS(a.data) + '</span><div class="q"><b>' + esc(nomePaciente(a)) + '</b><span>' + esc(a.clinica) + (valor(a, 'tutor') ? ', ' + esc(valor(a, 'tutor')) : '') + '</span><br>' + estado + '</div>' +
-        '<div class="acts">' + (sit.tipo === 'aberto' ? acoesRetorno(a) : '') + '<button class="btn sec mini" type="button" data-abrir="' + esc(a.codigo) + '">Ficha</button></div></div>';
+        '<div class="acts">' + (sit.tipo === 'aberto' ? acoesRetorno(a) : '') + '<button class="btn sec mini" type="button" data-abrir="' + esc(a.codigo) + '">Ficha</button>' +
+        '<button class="txtbtn perigo" type="button" data-excluir="' + esc(a.codigo) + '">Excluir</button></div>' +
+        (extExcluir === a.codigo ? confirmaExcluir(a) : '') + '</div>';
     });
     return h + '</section>';
+  }
+  function confirmaExcluir(a) {
+    return '<div class="confirma" style="grid-column:1/-1;margin-top:8px">Excluir o retorno de ' + esc(valor(a, 'animal') || 'paciente') + '? Os dados saem da planilha e o link enviado deixa de funcionar.' +
+      '<div><button class="btn perigo mini" type="button" data-excluir-sim="' + esc(a.codigo) + '">Sim, excluir</button><button class="txtbtn" type="button" data-excluir-nao="1">Voltar</button></div></div>';
+  }
+  function excluirExterno(cod, btn, depois) {
+    btn.disabled = true; btn.textContent = 'Excluindo…';
+    api({ acao: 'adminExcluirExterno', codigo: cod }).then(function (r) {
+      if (!r.ok) throw new Error(r.erro);
+      dados.agendamentos = dados.agendamentos.filter(function (x) { return x.codigo !== cod; });
+      if (extRes === cod) extRes = null;
+      extExcluir = null; aviso('Retorno excluído.'); depois();
+    }).catch(function (er) { extExcluir = null; aviso(er.message, true); depois(); });
   }
   function gerarRetornoExterno(btn) {
     var erro = '';
@@ -1202,6 +1224,9 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     if (t.id === 'exCopiar') { var lr = porCodigo(t.getAttribute('data-cod')).linkRetorno; try { navigator.clipboard.writeText(lr); aviso('Link copiado.'); } catch (er) { aviso(lr); } return; }
     if (t.id === 'exNovo') { extRes = null; extForm = { cli: extForm.cli, data: dados.hoje, v: {} }; desenhar(); return; }
     if (t.id === 'exGerar') { gerarRetornoExterno(t); return; }
+    if ((a = t.getAttribute('data-excluir'))) { extExcluir = a; desenhar(); return; }
+    if (t.hasAttribute('data-excluir-nao')) { extExcluir = null; desenhar(); return; }
+    if ((a = t.getAttribute('data-excluir-sim'))) { excluirExterno(a, t, desenhar); return; }
     if ((a = t.getAttribute('data-abrir'))) { abrirFicha(a); return; }
     if (t.id === 'fecharBanner') { pref('bannerInstalar', 'fechado'); desenhar(); return; }
     if (t.id === 'instalarApp' && promptInstalar) { promptInstalar.prompt(); promptInstalar.userChoice.then(function () { promptInstalar = null; desenhar(); }); return; }
