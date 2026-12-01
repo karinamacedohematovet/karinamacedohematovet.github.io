@@ -261,6 +261,66 @@
   .fr-nome { font: 700 13px/1 'Space Grotesk', var(--sans); color: var(--tinta); letter-spacing: -.02em; }
   .fr-nome b { color: var(--vinho); font-weight: 700; }
 
+  /* Hoje, resumo, comparecimento, histórico, exames */
+  .hoje-faixa { display: flex; align-items: stretch; gap: 12px; margin-bottom: 14px; }
+  .hoje-faixa > div { background: var(--vinho); color: #fff; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 108px; }
+  .rot-hoje { font-size: 12.5px; color: #F0CDD3; font-weight: 600; }
+  .hoje-faixa > div b { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.15; }
+  .prox-cons { flex: 1; text-align: left; border: 1px solid var(--linha); border-left: 4px solid var(--cor); background: #fff; border-radius: 16px; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+  .prox-cons span { font-size: 12.5px; color: var(--cinza); font-weight: 600; }
+  .prox-cons b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prox-cons small { color: var(--cinza-claro); font-size: 12.5px; }
+  .fim-dia { flex: 1; margin: 0; align-self: center; color: var(--cinza); font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  @media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; }
+  .kpi b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; color: var(--vinho); }
+  .kpi span { display: block; font-weight: 600; font-size: 13.5px; margin-top: 6px; }
+  .kpi small { color: var(--cinza-claro); font-size: 12.5px; }
+  .pendente { display: flex; align-items: center; gap: 12px; background: #FBF3E8; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pendente p { margin: 0; flex: 1; min-width: 200px; font-size: 14px; color: #6A4A1C; }
+  .barra-l { display: grid; grid-template-columns: 92px 1fr 32px; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; }
+  .barra-l i { display: block; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--cor) var(--w), #F1EBEC var(--w)); }
+  .barra-l b { text-align: right; font-variant-numeric: tabular-nums; }
+  .estado.falta { background: #FBECEC; color: var(--erro); }
+  .selo.falta { background: #FBECEC; color: var(--erro); }
+  .selo.veio { background: #E7F4EC; color: #1F6B3F; }
+  .ev.faltou { opacity: .6; background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.55) 6px 12px); }
+  .ev .selo { margin-left: 4px; padding: 0 6px; font-size: 10.5px; }
+  .clipe svg { width: 12px; height: 12px; stroke: var(--cinza); fill: none; stroke-width: 2.2; stroke-linecap: round; margin-left: 4px; vertical-align: -1px; }
+  .comp { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--porcelana); border-radius: 14px; padding: 10px 12px; margin: 0 0 14px; }
+  .comp > span { font-weight: 600; font-size: 14px; }
+  .comp .seg button[aria-pressed="true"][data-comp="Faltou"] { color: var(--erro); }
+  .comp .seg button[aria-pressed="true"][data-comp="Compareceu"] { color: #1F6B3F; }
+  .hist { border: 1px solid var(--linha); border-radius: 14px; margin: 0 0 14px; }
+  .hist summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 14.5px; color: var(--vinho); list-style: none; display: flex; justify-content: space-between; }
+  .hist summary::-webkit-details-marker { display: none; }
+  .hist summary span { color: var(--cinza-claro); font-weight: 500; font-size: 13px; }
+  .hist ul { list-style: none; margin: 0; padding: 0 8px 8px; }
+  .hist li button { width: 100%; border: 0; background: none; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 8px 6px; border-top: 1px solid var(--linha); cursor: pointer; }
+  .hist li button b { font-size: 14px; }
+  .hist li button span { grid-row: 2; font-size: 13px; color: var(--cinza); }
+  .hist li button em { grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 12px; font-weight: 600; color: var(--cinza); }
+  .exames-f { margin: 0 0 14px; }
+  .exames-f h3 { font-size: 17px; margin-bottom: 8px; }
+  .exames-f ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .exames-f li { display: flex; align-items: center; gap: 10px; border: 1px solid var(--linha); border-radius: 12px; padding: 6px 6px 6px 10px; }
+  .exames-f .tipo { font-size: 11px; font-weight: 700; color: var(--vinho); background: var(--rosa); border-radius: 6px; padding: 3px 6px; }
+  .exames-f .nm { flex: 1; min-width: 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #visor figure { margin: 10px 0 0; }
+  #visor img { width: 100%; border-radius: 12px; border: 1px solid var(--linha); }
+  #visor figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: var(--cinza); }
+  .busca { position: relative; margin-bottom: 12px; }
+  .busca svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--cinza-claro); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .busca input { margin: 0; padding-left: 42px; border-radius: 14px; }
+  @media (max-width: 759px) {
+    dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; }
+    dialog[open] { animation: subir .22s ease-out; }
+    .ficha-in { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .ficha-in::before { content: ''; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--linha); margin: -10px auto 12px; }
+  }
+  @keyframes subir { from { transform: translateY(40px); opacity: .4; } }
+
   /* Exportar e retornos externos */
   .exportar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
   .exportar span { font-size: 13px; color: var(--cinza); font-weight: 600; margin-right: 2px; }
@@ -364,6 +424,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
 
   var $ = function (id) { return document.getElementById(id); };
   var token = null, dados = null, cfg = null, cfgOriginal = '', aba = 'agendamentos';
+  var busca = '', mesResumo = null;
   var modo = 'agenda', filtro = 'proximos', filtroCli = '', ref = null, visto = '', promptInstalar = null, fichaAberta = null;
 
   /* ---------- Utilitários ---------- */
@@ -503,6 +564,9 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function porCodigo(c) { return dados.agendamentos.filter(function (a) { return a.codigo === c; })[0]; }
   function seloEstado(a) {
     if (a.status === 'Cancelado') return '';
+    if (/^Compareceu/.test(a.comparecimento || '')) return '<span class="estado ok">Compareceu</span>';
+    if (/^Faltou/.test(a.comparecimento || '')) return '<span class="estado falta">Faltou</span>';
+    if (a.data < dados.hoje || (a.data === dados.hoje && a.status !== EXTERNO && a.fim && minutos(a.fim) <= agoraFortaleza().min)) return '<span class="estado pend">Marcar comparecimento</span>';
     if (a.presenca) return '<span class="estado ok">✓ Presença confirmada</span>';
     if (a.lembrete) return '<span class="estado lembrado">Lembrete enviado</span>';
     return a.data >= dados.hoje ? '<span class="estado pend">Aguardando confirmação</span>' : '';
@@ -596,14 +660,24 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     $('dlgCorpo').innerHTML = h;
     if (!$('dlg').open) $('dlg').showModal();
   }
+  function cardHoje() {
+    var cs = consultasDoDia(dados.hoje).sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    if (!cs.length) return '';
+    var agora = agoraFortaleza().min;
+    var prox = cs.filter(function (a) { return minutos(a.fim || a.hora) > agora; })[0];
+    return '<div class="hoje-faixa"><div><span class="rot-hoje">Hoje</span><b>' + cs.length + (cs.length === 1 ? ' consulta' : ' consultas') + '</b></div>' +
+      (prox ? '<button type="button" class="prox-cons" data-ficha="' + esc(prox.codigo) + '" style="--cor:' + corDe(prox.clinica) + '"><span>' + (minutos(prox.hora) <= agora ? 'Agora' : 'Próxima às ' + esc(prox.hora)) + '</span><b>' + esc(nomePaciente(prox)) + '</b><small>' + esc(prox.clinica) + '</small></button>'
+        : '<p class="fim-dia">Todas as consultas de hoje já passaram.</p>') + '</div>';
+  }
   function telaConsultas() {
-    var h = bannerInstalar() + cardAmanha();
+    var h = bannerInstalar() + cardHoje() + cardAmanha();
     h += '<div class="cal-barra"><div class="seg" role="group" aria-label="Modo de visualização">' +
       '<button type="button" data-modo="agenda" aria-pressed="' + (modo === 'agenda') + '">Agenda</button>' +
-      '<button type="button" data-modo="lista" aria-pressed="' + (modo === 'lista') + '">Lista</button></div>' +
+      '<button type="button" data-modo="lista" aria-pressed="' + (modo === 'lista') + '">Lista</button>' +
+      '<button type="button" data-modo="resumo" aria-pressed="' + (modo === 'resumo') + '">Resumo</button></div>' +
       (modo === 'agenda' && !movel() ? agendaBarra() : '<span style="flex:1"></span>') +
       '<button class="redondo" type="button" id="atualizar" aria-label="Atualizar" title="Atualizar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4.5v5h-5"/></svg></button></div>';
-    return h + (modo === 'agenda' ? agendaCorpo() : listaCorpo());
+    return h + (modo === 'agenda' ? agendaCorpo() : modo === 'resumo' ? resumoCorpo() : listaCorpo());
   }
 
   function movel() { return window.innerWidth < 760; }
@@ -696,8 +770,10 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       if (!faixas.length && !cs.length && !bloqs.length) col += '<div class="folga"><span>Sem atendimento</span></div>';
       cs.forEach(function (a) {
         var top = px(minutos(a.hora)), alt = Math.max(28, px(fimMin(a)) - top - 3);
-        col += '<button type="button" class="ev" data-ficha="' + esc(a.codigo) + '" style="top:' + (top + 1) + 'px;height:' + alt + 'px;' + estiloCor(a.clinica) + '">' +
-          '<span class="t">' + esc(a.hora) + '</span>' + (a.tipo === 'Retorno' ? '<span class="selo ret">Retorno</span>' : '') + (a.presenca ? '<span class="ok" title="Presença confirmada">✓</span>' : '') + (ehNova(a) ? '<span class="selo nova">Nova</span>' : '') +
+        col += '<button type="button" class="ev' + (/^Faltou/.test(a.comparecimento || '') ? ' faltou' : '') + '" data-ficha="' + esc(a.codigo) + '" style="top:' + (top + 1) + 'px;height:' + alt + 'px;' + estiloCor(a.clinica) + '">' +
+          '<span class="t">' + esc(a.hora) + '</span>' + (a.tipo === 'Retorno' ? '<span class="selo ret">Retorno</span>' : '') + (a.presenca && !a.comparecimento ? '<span class="ok" title="Presença confirmada">✓</span>' : '') + (ehNova(a) ? '<span class="selo nova">Nova</span>' : '') +
+          (/^Faltou/.test(a.comparecimento || '') ? '<span class="selo falta">Faltou</span>' : /^Compareceu/.test(a.comparecimento || '') ? '<span class="selo veio">Veio</span>' : '') +
+          ((a.exames || []).length ? '<span class="clipe" title="Exames anexados"><svg viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></span>' : '') +
           '<b>' + esc(nomePaciente(a)) + '</b><span class="c">' + esc(a.clinica) + '</span></button>';
       });
       if (ds === agora.data && agora.min >= hIni * 60 && agora.min <= hFim * 60) col += '<div class="agora" style="top:' + px(agora.min) + 'px"></div>';
@@ -711,15 +787,59 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   }
   function legendaRodape(l) { return l.replace('class="legenda-cli"', 'class="legenda-cli" style="margin:14px 2px 0"'); }
 
-  function listaCorpo() {
-    var hoje = dados.hoje;
+  function normal(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function combinaBusca(a, q) {
+    var d = q.replace(/\D/g, '');
+    var campos = normal(Object.keys(a.dados).map(function (k) { return a.dados[k]; }).join(' ') + ' ' + a.codigo + ' ' + a.clinica);
+    return q.split(/\s+/).filter(Boolean).every(function (p) { return campos.indexOf(normal(p)) >= 0; }) ||
+      (d.length >= 4 && Object.keys(a.dados).some(function (k) { return String(a.dados[k]).replace(/\D/g, '').indexOf(d) >= 0; }));
+  }
+  function filtrarLista() {
+    var hoje = dados.hoje, q = busca.trim();
     var lista = dados.agendamentos.filter(function (a) {
       if (a.status === EXTERNO) return false;
       if (filtroCli && a.clinica !== filtroCli) return false;
+      if (q) return combinaBusca(a, q);
       return filtro === 'proximos' ? a.data >= hoje : a.data < hoje;
     });
-    if (filtro === 'anteriores') lista = lista.slice().reverse();
+    if (q || filtro === 'anteriores') lista = lista.slice().sort(function (a, b) { return (b.data + b.hora).localeCompare(a.data + a.hora); });
+    return lista;
+  }
+  function itemLista(a) {
+    var tutor = valor(a, 'tutor'), cancel = a.status === 'Cancelado';
+    return '<button type="button" class="ag' + (cancel ? ' cancelado' : '') + '" data-ficha="' + esc(a.codigo) + '" style="--cor:' + corDe(a.clinica) + '">' +
+      '<span class="h">' + esc(a.hora) + '<small>até ' + esc(a.fim) + '</small></span>' +
+      '<span class="q"><b>' + esc(nomePaciente(a)) + '</b>' + (a.tipo === 'Retorno' ? '<span class="selo ret">Retorno</span>' : '') + (cancel ? '<span class="selo">' + (/tutor/.test(a.presenca || '') ? 'Cancelada pelo tutor' : 'Cancelada') + '</span>' : '') + (ehNova(a) ? '<span class="selo nova">Nova</span>' : '') +
+      '<span class="m" style="display:block">' + esc(a.clinica) + (tutor ? ', tutor ' + esc(tutor) : '') + '</span>' + seloEstado(a) + '</span><span class="seta" aria-hidden="true">›</span></button>';
+  }
+  function resultadosLista() {
+    var lista = filtrarLista(), q = busca.trim();
     listaVisivel = lista;
+    if (!lista.length) return '<div class="vazio">' + (q ? 'Nada encontrado para "' + esc(q) + '". Tente o nome do animal, do tutor, o CPF ou o telefone.' : filtro === 'proximos' ? 'Nenhuma consulta marcada por enquanto. Quando alguém agendar pelo link, ela aparece aqui.' : 'Nenhuma consulta no último ano.') + '</div>';
+    var ativos = lista.filter(function (a) { return a.status !== 'Cancelado'; }).length;
+    var h = barraExportar('lista', 'Exportar esta lista') + '<p class="intro" style="margin-top:0">' + (q ? lista.length + (lista.length === 1 ? ' resultado.' : ' resultados.') :
+      ativos + (ativos === 1 ? ' consulta' : ' consultas') + (filtro === 'proximos' ? (ativos === 1 ? ' marcada.' : ' marcadas.') : ' no último ano.')) + '</p>';
+    var diaAtual = '';
+    lista.forEach(function (a) {
+      if (a.data !== diaAtual) { diaAtual = a.data; h += '<h3 class="dia-t">' + (a.data === dados.hoje ? 'Hoje, ' : '') + dataLonga(a.data) + (a.data.slice(0, 4) !== dados.hoje.slice(0, 4) ? ' de ' + a.data.slice(0, 4) : '') + '</h3>'; }
+      h += itemLista(a);
+    });
+    return h;
+  }
+  function listaCorpo() {
+    var nomesCli = {}; dados.agendamentos.forEach(function (a) { if (a.status !== EXTERNO) nomesCli[a.clinica] = 1; }); cfg.clinicas.forEach(function (c) { nomesCli[c.nome] = 1; });
+    return '<div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
+      '<input type="search" id="busca" placeholder="Buscar animal, tutor, CPF ou telefone" value="' + esc(busca) + '" aria-label="Buscar consultas" autocomplete="off"></div>' +
+      '<div class="filtros"><div class="seg" role="group" aria-label="Período"' + (busca.trim() ? ' hidden' : '') + '>' +
+      '<button type="button" data-filtro="proximos" aria-pressed="' + (filtro === 'proximos') + '">Próximas</button>' +
+      '<button type="button" data-filtro="anteriores" aria-pressed="' + (filtro === 'anteriores') + '">Anteriores</button></div>' +
+      '<select id="filtroCli" aria-label="Clínica"><option value="">Todas as clínicas</option>' + Object.keys(nomesCli).map(function (n) { return '<option' + (filtroCli === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' +
+      '<a class="btn sec mini" target="_blank" rel="noopener" href="' + esc(dados.planilhaUrl) + '" style="margin-left:auto">Abrir planilha</a></div>' +
+      '<div id="resultados">' + resultadosLista() + '</div>';
+  }
+  function listaCorpoAntigo() {
+    var hoje = dados.hoje;
+    var lista = [];
     var nomesCli = {}; dados.agendamentos.forEach(function (a) { nomesCli[a.clinica] = 1; }); cfg.clinicas.forEach(function (c) { nomesCli[c.nome] = 1; });
     var ativos = lista.filter(function (a) { return a.status !== 'Cancelado'; }).length;
     var h = '<div class="filtros"><div class="seg" role="group" aria-label="Período">' +
@@ -744,6 +864,125 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     return h;
   }
 
+  /* ---------- Resumo do mês ---------- */
+  function pct(a, b) { return b ? Math.round(a * 100 / b) + '%' : '-'; }
+  function resumoCorpo() {
+    if (!mesResumo) mesResumo = dados.hoje.slice(0, 7);
+    var pm = mesResumo.split('-'), titulo = MESES[+pm[1] - 1].charAt(0).toUpperCase() + MESES[+pm[1] - 1].slice(1) + ' de ' + pm[0];
+    var doMes = dados.agendamentos.filter(function (a) { return a.data.slice(0, 7) === mesResumo && a.status !== EXTERNO; });
+    var ativas = doMes.filter(function (a) { return a.status !== 'Cancelado'; });
+    var canc = doMes.length - ativas.length, cancTutor = doMes.filter(function (a) { return a.status === 'Cancelado' && /tutor/.test(a.presenca || ''); }).length;
+    var retornos = ativas.filter(function (a) { return a.tipo === 'Retorno'; }).length;
+    var passadas = ativas.filter(function (a) { return a.data < dados.hoje || (a.data === dados.hoje && minutos(a.fim || a.hora) <= agoraFortaleza().min); });
+    var veio = passadas.filter(function (a) { return /^Compareceu/.test(a.comparecimento || ''); }).length;
+    var faltou = passadas.filter(function (a) { return /^Faltou/.test(a.comparecimento || ''); }).length;
+    var pend = passadas.filter(function (a) { return !a.comparecimento; });
+    var confirm = ativas.filter(function (a) { return a.presenca; }).length;
+    var exames = ativas.filter(function (a) { return (a.exames || []).length; }).length;
+    var lim = [addDias(dados.hoje, -365).slice(0, 7), addDias(dados.hoje, 60).slice(0, 7)];
+    var h = '<div class="sem-nav" style="margin-bottom:14px"><span class="mes-t">' + titulo + '</span>' +
+      '<button class="redondo" type="button" id="resAnt" aria-label="Mês anterior"' + (mesResumo <= lim[0] ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button class="redondo" type="button" id="resProx" aria-label="Próximo mês"' + (mesResumo >= lim[1] ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
+    if (!doMes.length) return h + '<div class="vazio">Nenhuma consulta em ' + titulo.toLowerCase() + '.</div>';
+    h += '<div class="kpis">' +
+      kpi(ativas.length, ativas.length === 1 ? 'consulta' : 'consultas', retornos ? retornos + (retornos === 1 ? ' é retorno' : ' são retornos') : 'nenhum retorno') +
+      kpi(pct(veio, veio + faltou), 'comparecimento', veio + ' vieram, ' + faltou + (faltou === 1 ? ' faltou' : ' faltaram')) +
+      kpi(pct(confirm, ativas.length), 'confirmaram presença', confirm + ' de ' + ativas.length) +
+      kpi(canc, canc === 1 ? 'cancelamento' : 'cancelamentos', cancTutor ? cancTutor + ' pelo tutor' : 'nenhum pelo tutor') + '</div>';
+    if (pend.length) {
+      h += '<div class="pendente"><p><b>' + pend.length + (pend.length === 1 ? ' consulta passada' : ' consultas passadas') + ' sem comparecimento marcado.</b> Marcar deixa o resumo e o histórico certos.</p>' +
+        '<button class="btn mini" type="button" id="marcarPend">Marcar agora</button></div>';
+    }
+    var porCli = {}; ativas.forEach(function (a) { porCli[a.clinica] = (porCli[a.clinica] || 0) + 1; });
+    var maxC = Math.max.apply(null, Object.keys(porCli).map(function (k) { return porCli[k]; }));
+    h += '<section class="bloco"><h3 style="margin-bottom:12px">Por clínica</h3>' + Object.keys(porCli).sort(function (a, b) { return porCli[b] - porCli[a]; }).map(function (n) {
+      return '<div class="barra-l"><span>' + esc(n) + '</span><i style="--w:' + Math.round(porCli[n] * 100 / maxC) + '%;--cor:' + corDe(n) + '"></i><b>' + porCli[n] + '</b></div>';
+    }).join('') + '</section>';
+    var porDia = [0, 0, 0, 0, 0, 0, 0]; ativas.forEach(function (a) { porDia[semana(a.data)]++; });
+    var dias = [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return porDia[d] || (d > 0 && d < 6); }), maxD = Math.max.apply(null, porDia) || 1;
+    h += '<section class="bloco"><h3 style="margin-bottom:12px">Por dia da semana</h3>' + dias.map(function (d) {
+      return '<div class="barra-l"><span>' + DIAS[d] + '</span><i style="--w:' + Math.round(porDia[d] * 100 / maxD) + '%;--cor:var(--vinho)"></i><b>' + porDia[d] + '</b></div>';
+    }).join('') + '</section>';
+    h += '<p class="intro">' + exames + (exames === 1 ? ' consulta chegou' : ' consultas chegaram') + ' com exames anexados pelo tutor.</p>';
+    return h;
+  }
+  function kpi(n, rot, sub) { return '<div class="kpi"><b>' + n + '</b><span>' + rot + '</span><small>' + sub + '</small></div>'; }
+  function abrirPendentes() {
+    var lista = dados.agendamentos.filter(function (a) {
+      return a.status !== 'Cancelado' && a.status !== EXTERNO && !a.comparecimento && a.data.slice(0, 7) === mesResumo &&
+        (a.data < dados.hoje || (a.data === dados.hoje && minutos(a.fim || a.hora) <= agoraFortaleza().min));
+    }).sort(function (a, b) { return (a.data + a.hora).localeCompare(b.data + b.hora); });
+    fichaAberta = 'pendentes';
+    var h = '<div class="ficha-topo"><div><h2 id="dlgTitulo">Marcar comparecimento</h2><p>Toque em Veio ou Faltou em cada consulta.</p></div><button type="button" class="fechar" data-fechar="1" aria-label="Fechar">×</button></div>';
+    if (!lista.length) h += '<p style="color:var(--cinza)">Tudo marcado. Obrigado!</p>';
+    lista.forEach(function (a) {
+      h += '<div class="lem"><span class="h" style="font-size:13px">' + dataCurtaS(a.data) + '<br>' + esc(a.hora) + '</span><div class="q"><b>' + esc(nomePaciente(a)) + '</b><span>' + esc(a.clinica) + '</span></div>' +
+        '<div class="acts"><button class="btn sec mini" type="button" data-comp="Compareceu" data-cod="' + esc(a.codigo) + '">Veio</button><button class="btn perigo mini" type="button" data-comp="Faltou" data-cod="' + esc(a.codigo) + '">Faltou</button></div></div>';
+    });
+    $('dlgCorpo').innerHTML = h;
+    if (!$('dlg').open) $('dlg').showModal();
+  }
+
+  /* ---------- Histórico e exames na ficha ---------- */
+  function chavePaciente(a) {
+    var tel = cfg.campos.filter(function (c) { return c.tipo === 'telefone'; })[0], cpf = cfg.campos.filter(function (c) { return c.tipo === 'cpf'; })[0];
+    return { animal: normal(valor(a, 'animal')).trim(), tel: tel ? String(a.dados[tel.rotulo] || '').replace(/\D/g, '').slice(-8) : '', cpf: cpf ? String(a.dados[cpf.rotulo] || '').replace(/\D/g, '') : '' };
+  }
+  function historico(a) {
+    var k = chavePaciente(a);
+    if (!k.animal) return [];
+    return dados.agendamentos.filter(function (x) {
+      if (x.codigo === a.codigo) return false;
+      var kx = chavePaciente(x);
+      return kx.animal === k.animal && ((k.cpf && kx.cpf === k.cpf) || (k.tel && kx.tel === k.tel));
+    }).sort(function (x, y) { return (y.data + y.hora).localeCompare(x.data + x.hora); });
+  }
+  function blocoHistorico(a) {
+    var hs = historico(a);
+    if (!hs.length) return '';
+    return '<details class="hist"><summary>Histórico de ' + esc(valor(a, 'animal') || 'paciente') + ' <span>' + hs.length + (hs.length === 1 ? ' registro' : ' registros') + '</span></summary><ul>' +
+      hs.map(function (x) {
+        var sit = x.status === EXTERNO ? 'Atendimento externo' : x.status === 'Cancelado' ? 'Cancelada' : /^Faltou/.test(x.comparecimento || '') ? 'Faltou' : /^Compareceu/.test(x.comparecimento || '') ? 'Compareceu' : x.data >= dados.hoje ? 'Agendada' : 'Sem registro';
+        return '<li><button type="button" data-abrir="' + esc(x.codigo) + '"><b>' + dataCurta(x.data) + (x.hora ? ' às ' + esc(x.hora) : '') + '</b><span>' + (x.tipo === 'Retorno' ? 'Retorno' : 'Consulta') + ', ' + esc(x.clinica) + '</span><em>' + sit + '</em></button></li>';
+      }).join('') + '</ul></details>';
+  }
+  function blocoExames(a) {
+    var ex = a.exames || [];
+    if (!ex.length) return '';
+    return '<div class="exames-f"><h3>Exames enviados pelo tutor</h3><ul>' + ex.map(function (e) {
+      var pdf = /\.pdf$/i.test(e.nome);
+      return '<li><span class="tipo">' + (pdf ? 'PDF' : 'Foto') + '</span><span class="nm">' + esc(e.nome.replace(/^[A-Z]+-[A-Z0-9]{4} - /, '')) + '</span><button type="button" class="btn sec mini" data-exame="' + esc(e.id) + '" data-cod="' + esc(a.codigo) + '">Abrir</button></li>';
+    }).join('') + '</ul><div id="visor"></div></div>';
+  }
+  function blocoComparecimento(a) {
+    var ext = a.status === EXTERNO;
+    if (a.status === 'Cancelado' || ext) return '';
+    var passou = a.data < dados.hoje || (a.data === dados.hoje && minutos(a.hora) <= agoraFortaleza().min);
+    if (!passou) return '';
+    var v = /^Compareceu/.test(a.comparecimento || '') ? 'Compareceu' : /^Faltou/.test(a.comparecimento || '') ? 'Faltou' : '';
+    return '<div class="comp"><span>O paciente veio?</span><div class="seg" role="group" aria-label="Comparecimento">' +
+      '<button type="button" data-comp="Compareceu" data-cod="' + esc(a.codigo) + '" aria-pressed="' + (v === 'Compareceu') + '">Veio</button>' +
+      '<button type="button" data-comp="Faltou" data-cod="' + esc(a.codigo) + '" aria-pressed="' + (v === 'Faltou') + '">Faltou</button></div></div>';
+  }
+  function base64ParaBlob(b64, tipo) {
+    var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: tipo });
+  }
+  function abrirExame(cod, id, btn) {
+    btn.disabled = true; btn.textContent = 'Abrindo…';
+    api({ acao: 'adminExame', codigo: cod, id: id }).then(function (r) {
+      if (!r.ok) throw new Error(r.erro);
+      var blob = base64ParaBlob(r.dados, r.tipo);
+      if (/^image\//.test(r.tipo)) {
+        var url = 'data:' + r.tipo + ';base64,' + r.dados;
+        $('visor').innerHTML = '<figure><img src="' + url + '" alt="' + esc(r.nome) + '"><figcaption><span>' + esc(r.nome) + '</span><button type="button" class="txtbtn" id="salvarExame">Salvar ou compartilhar</button></figcaption></figure>';
+        $('salvarExame').onclick = function () { entregar(blob, r.nome); };
+        $('visor').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else entregar(blob, r.nome);
+    }).catch(function (er) { aviso(er.message, true); }).then(function () { btn.disabled = false; btn.textContent = 'Abrir'; });
+  }
+
   /* ---------- Ficha da consulta ---------- */
   function abrirFicha(cod, confirmar) {
     var a = porCodigo(cod); if (!a) return;
@@ -759,6 +998,9 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       (!cancel && !ext ? '<dt>Presença</dt><dd>' + (a.presenca ? '<span class="estado ok">✓ ' + esc(a.presenca.replace(/^Confirmada /, 'Confirmada ')) + '</span>' : 'Ainda não confirmada') + '</dd>' +
         '<dt>Lembrete</dt><dd>' + (a.lembrete ? esc(a.lembrete) : 'Não enviado') + '</dd>' : '') +
       '<dt>Código</dt><dd>' + esc(a.codigo) + '</dd><dt>' + (ext ? 'Registrado em' : 'Agendada em') + '</dt><dd>' + esc((criado[0] || '').split('-').reverse().join('/') + ' ' + (criado[1] || '')) + '</dd></dl>' +
+      blocoComparecimento(a) +
+      blocoExames(a) +
+      blocoHistorico(a) +
       blocoRetorno(a) +
       barraExportar('ficha:' + a.codigo, 'Exportar ficha') +
       '<div class="ficha-acts">' +
@@ -777,6 +1019,21 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function reabrir(cod) { if (fichaAberta === 'lembretes') abrirLembretes(); else abrirFicha(cod); if (aba === 'agendamentos') desenhar(); }
   $('dlg').addEventListener('click', function (e) {
     if (e.target === $('dlg')) { $('dlg').close(); return; }
+    var cp = e.target.closest('[data-comp]');
+    if (cp) {
+      var cc = cp.getAttribute('data-cod'), ag = porCodigo(cc), novo = cp.getAttribute('data-comp');
+      var valorNovo = String(ag.comparecimento || '').indexOf(novo) === 0 ? '' : novo; // tocar de novo desfaz
+      cp.disabled = true;
+      api({ acao: 'adminMarcar', codigo: cc, campo: 'comparecimento', valor: valorNovo }).then(function (r) {
+        if (!r.ok) throw new Error(r.erro);
+        ag.comparecimento = r.valor;
+        if (fichaAberta === 'pendentes') abrirPendentes(); else abrirFicha(cc);
+        desenhar();
+      }).catch(function (er) { cp.disabled = false; aviso(er.message, true); });
+      return;
+    }
+    var exm = e.target.closest('[data-exame]');
+    if (exm) { abrirExame(exm.getAttribute('data-cod'), exm.getAttribute('data-exame'), exm); return; }
     var xf = e.target.closest('[data-excluir-ficha]');
     if (xf) { abrirFicha(xf.getAttribute('data-excluir-ficha'), true); return; }
     var xs = e.target.closest('[data-excluir-sim]');
@@ -942,7 +1199,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     var vistos = {};
     cfg.campos.forEach(function (c) { vistos[c.rotulo] = 1; o[c.rotulo] = a.dados[c.rotulo] || a.dados[c.rotulo + ' '] || ''; });
     Object.keys(a.dados).forEach(function (k) { if (!vistos[k] && !vistos[k.trim()]) o[k.trim()] = a.dados[k]; });
-    if (a.status !== EXTERNO) { o['Presença'] = a.presenca || ''; o['Lembrete'] = a.lembrete || ''; }
+    if (a.status !== EXTERNO) { o['Presença'] = a.presenca || ''; o['Lembrete'] = a.lembrete || ''; o['Comparecimento'] = String(a.comparecimento || '').split(' ')[0]; o['Exames enviados'] = (a.exames || []).length || ''; }
     if (a.tipo === 'Retorno') o['Retorno da consulta'] = a.origem || '';
     else { o['Retorno'] = a.retorno || ''; o['Prazo do retorno'] = a.prazoRetorno ? dataCurta(a.prazoRetorno) : ''; }
     var c = String(a.criadoEm || '').split(' ');
@@ -1180,6 +1437,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       chk('agenda.lembreteVespera', 'Enviar lembrete por e-mail na véspera, por volta das 9h, com botão para confirmar presença') +
       chk('agenda.cancelamentoOnline', 'Permitir que o tutor cancele pelo link do e-mail') +
       '<label class="c" style="max-width:320px">Cancelar pelo site até<span class="d">Horas antes da consulta. Depois disso, o tutor é orientado a falar pelo WhatsApp.</span><input type="number" min="0" max="72" data-k="agenda.cancelarAteHoras" data-num="1" value="' + (a.cancelarAteHoras == null ? 4 : a.cancelarAteHoras) + '"></label>' +
+      '<label class="c">Política de cancelamento<span class="d">Aparece para o tutor logo antes de confirmar. Deixe em branco para usar o texto automático com o prazo acima.</span><textarea rows="3" maxlength="400" data-k="agenda.politicaCancelamento">' + esc(a.politicaCancelamento || '') + '</textarea></label>' +
+      chk('agenda.anexosExames', 'Permitir que o tutor anexe exames anteriores (fotos ou PDF, guardados no seu Google Drive)') +
       '<p style="margin:4px 0 0;color:var(--cinza-claro);font-size:13px">Para quem não informou e-mail, use o botão "Lembrar tutores" na aba Consultas: a mensagem do WhatsApp já vai pronta, com o link de confirmação.</p></section>' +
       '<section class="bloco"><h3 style="margin-bottom:14px">Seus avisos</h3>' +
       chk('agenda.avisarPorEmail', 'Receber e-mail a cada nova consulta') +
@@ -1211,6 +1470,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     if (t.id === 'calHoje') { ref = dados.hoje; desenhar(); return; }
     if (t.id === 'atualizar') { t.disabled = true; t.classList.add('girando'); atualizarConsultas(false).catch(function (er) { aviso(er.message, true); }).then(function () { desenhar(); }); return; }
     if (t.id === 'lembrarTodos') { abrirLembretes(); return; }
+    if (t.id === 'resAnt' || t.id === 'resProx') { var pr = mesResumo.split('-').map(Number), dt = new Date(Date.UTC(pr[0], pr[1] - 1 + (t.id === 'resProx' ? 1 : -1), 1)); mesResumo = dt.toISOString().slice(0, 7); desenhar(); return; }
+    if (t.id === 'marcarPend') { abrirPendentes(); return; }
     if ((a = t.getAttribute('data-exp'))) { exportar(a, t.getAttribute('data-alvo'), t); return; }
     if ((a = t.getAttribute('data-retorno-zap'))) { var cz = a; marcar(cz, 'retorno', true).then(function () { desenhar(); }).catch(function (er) { aviso(er.message, true); }); return; }
     if ((a = t.getAttribute('data-retorno-email'))) {
@@ -1261,6 +1522,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   });
   function edicao(e, mudou) {
     var t = e.target;
+    if (t.id === 'busca') { if (t.value === busca) return; busca = t.value; $('resultados').innerHTML = resultadosLista(); var sg = t.closest('main').querySelector('.filtros .seg'); if (sg) sg.hidden = !!busca.trim(); return; }
     if (t.closest && t.closest('#exForm')) { lerFormExterno(t); return; }
     if (t.id === 'filtroCli') { if (mudou) { filtroCli = t.value; desenhar(); } return; }
     if (t.hasAttribute('data-k')) {

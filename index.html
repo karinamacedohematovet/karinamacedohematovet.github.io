@@ -233,6 +233,42 @@
   .carregando .celula { display: block; width: 56px; height: 56px; margin: 0 auto 12px; animation: pulsa 1.4s ease-in-out infinite; }
   @keyframes pulsa { 50% { transform: scale(.86); opacity: .6; } }
 
+  /* Lateral (só no computador) */
+  .lado { display: none; }
+  @media (min-width: 980px) {
+    .pagina { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 600px); gap: 64px; justify-content: center; align-items: start; padding: 56px 32px 24px; }
+    .topo { position: sticky; top: 48px; text-align: left; padding: 0; }
+    .topo img { width: 290px; margin-left: -6px; }
+    .lado { display: block; margin-top: 30px; }
+    .casca { margin: 0; padding: 0 0 40px; max-width: none; }
+    .passos { margin-top: 4px; }
+  }
+  .lado h2 { font-size: 33px; line-height: 1.1; color: var(--vinho); margin: 0 0 14px; }
+  .lado > p { color: var(--cinza); margin: 0 0 26px; max-width: 34ch; }
+  .lado ul { list-style: none; margin: 0; padding: 0; }
+  .lado-cli { padding: 14px 0; border-top: 1px solid var(--linha); }
+  .lado-cli b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; color: var(--tinta); }
+  .lado-cli span { display: block; font-size: 13.5px; color: var(--cinza); line-height: 1.45; }
+
+  /* Exames anexados */
+  .anexos { margin: 4px 0 20px; padding: 16px; border-radius: 16px; background: var(--porcelana); }
+  .anexos .rot { display: block; font-weight: 600; font-size: 14.5px; }
+  .anexos .opc { font-weight: 400; color: var(--cinza-claro); }
+  .anx-ajuda { margin: 4px 0 12px; font-size: 13.5px; color: var(--cinza); }
+  .anx-lista { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+  .anx-lista:empty { display: none; }
+  .anx-lista li { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 8px 10px; }
+  .anx-lista img, .anx-lista .pdf { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; }
+  .anx-lista .pdf { display: grid; place-items: center; background: var(--rosa); color: var(--vinho); font-size: 11px; font-weight: 700; }
+  .anx-lista .nm { flex: 1; min-width: 0; font-size: 13.5px; }
+  .anx-lista .nm b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .anx-lista .nm span { color: var(--cinza-claro); font-size: 12.5px; }
+  .anx-lista button { border: 0; background: #F1EBEC; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--cinza); font-size: 18px; line-height: 1; flex: none; }
+  .anx-btn { width: auto; padding: 11px 16px; font-size: 14.5px; }
+  .anx-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .anexos .msg { display: block; font-size: 13px; color: var(--erro); font-weight: 600; margin-top: 8px; }
+  .politica { display: flex; gap: 10px; align-items: flex-start; margin: -6px 0 18px; font-size: 13px; line-height: 1.45; color: var(--cinza); }
+  .politica svg { flex: none; width: 18px; height: 18px; margin-top: 1px; stroke: var(--cobre); fill: none; stroke-width: 2; stroke-linecap: round; }
   .rodape { text-align: center; color: var(--cinza-claro); font-size: 13px; margin-top: 26px; line-height: 1.7; }
   .frdev { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; text-decoration: none; color: var(--cinza-claro); font-size: 12px; }
   .frdev:hover .fr-nome { text-decoration: underline; }
@@ -250,8 +286,10 @@
 </style>
 </head>
 <body>
+<div class="pagina">
 <header class="topo">
   <img src="logo-horizontal.png" alt="Karina Macedo, hematologia veterinária especializada" width="760" height="180">
+  <div class="lado" id="lado"></div>
 </header>
 
 <main class="casca">
@@ -297,7 +335,19 @@
       <form id="form" novalidate>
         <div id="campos"></div>
         <div class="hp" aria-hidden="true"><label>Site <input name="site" id="site" tabindex="-1" autocomplete="off"></label></div>
+        <div class="anexos" id="anexos" hidden>
+          <span class="rot" id="anxTitulo">Exames anteriores <span class="opc">(opcional)</span></span>
+          <p class="anx-ajuda" id="anxAjuda">Hemograma, bioquímico ou outros exames recentes ajudam a Dra. a se preparar para a consulta. Fotos ou PDF, até 5 arquivos.</p>
+          <ul class="anx-lista" id="anxLista"></ul>
+          <button type="button" class="btn sec anx-btn" id="anxBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+            <span id="anxBtnTxt">Anexar exames</span>
+          </button>
+          <input type="file" id="anxInput" accept="image/jpeg,image/png,image/*,application/pdf" multiple hidden>
+          <span class="msg" id="anxMsg" aria-live="polite"></span>
+        </div>
         <label class="aceite"><input type="checkbox" id="aceite"> <span id="textoAceite"></span></label>
+        <p class="politica" id="politica" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/></svg><span id="politicaTxt"></span></p>
         <button class="btn" id="confirmar" type="submit">Confirmar agendamento</button>
       </form>
     </section>
@@ -356,6 +406,7 @@
     <br><a class="frdev" href="https://frdevbr.github.io/" target="_blank" rel="noopener">Desenvolvido por <span class="fr-selo" aria-hidden="true">FR<i></i></span><span class="fr-nome">FR <b>Dev</b></span></a>
   </footer>
 </main>
+</div>
 
 <script src="config.js?v=2"></script>
 <script>
@@ -547,6 +598,14 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     $('t3').nextElementSibling.textContent = ret ? 'Os dados do tutor e do animal são os mesmos da consulta. É só confirmar.' : 'Leva menos de um minuto. Assim a consulta já começa com tudo em mãos.';
     $('aceite').closest('label').hidden = ret;
     $('confirmar').textContent = ret ? 'Confirmar retorno' : 'Confirmar agendamento';
+    S.anexos = S.anexos || [];
+    $('anexos').hidden = !D.agenda.anexosExames;
+    $('anxTitulo').innerHTML = (ret ? 'Exames de controle' : 'Exames anteriores') + ' <span class="opc">(opcional)</span>';
+    $('anxAjuda').textContent = ret ? 'Se fez exames depois da consulta, anexe aqui para a Dra. ver antes do retorno. Fotos ou PDF, até 5 arquivos.'
+      : 'Hemograma, bioquímico ou outros exames recentes ajudam a Dra. a se preparar para a consulta. Fotos ou PDF, até 5 arquivos.';
+    $('anxMsg').textContent = ''; desenharAnexos();
+    $('politica').hidden = !D.agenda.politicaCancelamento;
+    $('politicaTxt').textContent = D.agenda.politicaCancelamento || '';
     $('resumo').innerHTML =
       '<svg class="gota" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="g2"><stop offset=".26" stop-color="#F6E3E6"/><stop offset=".62" stop-color="#B85A69"/><stop offset="1" stop-color="#E0AEB6"/></radialGradient></defs><circle cx="48" cy="48" r="44" fill="url(#g2)"/></svg>' +
       '<p><b>' + esc(c.nome) + '</b><br>' + esc(dataLonga(S.data)) + ', às ' + esc(S.hora) + '</p>' +
@@ -676,7 +735,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     if (!$('aceite').checked) { mostrarErro('Para continuar, marque que concorda com o uso dos dados para o agendamento.'); $('aceite').focus(); return; }
     var btn = $('confirmar');
     btn.disabled = true; btn.innerHTML = '<span class="gira" aria-hidden="true"></span> Confirmando…';
-    api({ acao: 'agendar', clinicaId: S.clinica, data: S.data, hora: S.hora, dados: dados, consentimento: true, site: $('site').value })
+    if ((S.anexos || []).length) btn.innerHTML = '<span class="gira" aria-hidden="true"></span> Enviando exames…';
+    api({ acao: 'agendar', clinicaId: S.clinica, data: S.data, hora: S.hora, dados: dados, consentimento: true, site: $('site').value, anexos: anexosParaEnvio() })
       .then(function (r) {
         if (r.ok) { S.resultado = r; S.dados = dados; mostrarConfirmacao(); return; }
         if (r.codigo === 'OCUPADO') {
@@ -690,7 +750,8 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   function enviarRetorno() {
     var btn = $('confirmar');
     btn.disabled = true; btn.innerHTML = '<span class="gira" aria-hidden="true"></span> Confirmando…';
-    api({ acao: 'agendarRetorno', codigo: S.retorno.codigo, k: S.retorno.k, clinicaId: S.clinica, data: S.data, hora: S.hora })
+    if ((S.anexos || []).length) btn.innerHTML = '<span class="gira" aria-hidden="true"></span> Enviando exames…';
+    api({ acao: 'agendarRetorno', codigo: S.retorno.codigo, k: S.retorno.k, clinicaId: S.clinica, data: S.data, hora: S.hora, anexos: anexosParaEnvio() })
       .then(function (r) {
         if (r.ok) { S.resultado = r; S.dados = { animal: S.retorno.animal, especie: S.retorno.especie, tutor: S.retorno.tutor }; mostrarConfirmacao(); return; }
         if (r.codigo === 'OCUPADO') return iniciarRetorno(S.retorno.codigo, S.retorno.k, function () { S.hora = null; ir(2); avisoCalendario(r.erro); });
@@ -706,6 +767,79 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     $('calendario').insertBefore(p, $('calendario').firstChild);
   }
 
+
+  /* ---------- Exames anexados pelo tutor ---------- */
+  var MAX_ANEXOS = 5, MAX_BYTES = 8 * 1024 * 1024, MAX_TOTAL = 20 * 1024 * 1024;
+  function tamanho(n) { return n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function bytesDe(b64) { return Math.floor(b64.length * 3 / 4); }
+  function lerComoDataUrl(f) { return new Promise(function (ok, falha) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { falha(); }; r.readAsDataURL(f); }); }
+  function prepararArquivo(f) {
+    var pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    if (pdf) {
+      if (f.size > MAX_BYTES) return Promise.reject(new Error('"' + f.name + '" passa de 8 MB.'));
+      return lerComoDataUrl(f).then(function (u) { return { nome: f.name, tipo: 'application/pdf', dados: u.split(',')[1], tam: f.size }; });
+    }
+    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)) return Promise.reject(new Error('"' + f.name + '" não é foto nem PDF.'));
+    return lerComoDataUrl(f).then(function (u) {
+      return new Promise(function (ok, falha) {
+        var img = new Image();
+        img.onload = function () {
+          // Reduz fotos grandes (economiza internet do tutor) mantendo leitura nítida do laudo
+          var lado = 1800, k = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          var dados = c.toDataURL('image/jpeg', 0.85).split(',')[1];
+          var t = document.createElement('canvas'), tk = 88 / Math.max(c.width, c.height); t.width = Math.round(c.width * tk); t.height = Math.round(c.height * tk);
+          t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+          if (bytesDe(dados) > MAX_BYTES) { falha(new Error('"' + f.name + '" ficou grande demais.')); return; }
+          ok({ nome: f.name.replace(/\.(heic|heif|webp|png)$/i, '.jpg'), tipo: 'image/jpeg', dados: dados, tam: bytesDe(dados), thumb: t.toDataURL('image/jpeg', 0.7) });
+        };
+        img.onerror = function () { falha(new Error('Não consegui abrir "' + f.name + '". Envie em JPG, PNG ou PDF (no iPhone, um print da foto funciona).')); };
+        img.src = u;
+      });
+    });
+  }
+  function desenharAnexos() {
+    $('anxLista').innerHTML = (S.anexos || []).map(function (a, i) {
+      return '<li>' + (a.thumb ? '<img src="' + a.thumb + '" alt="">' : '<span class="pdf">PDF</span>') +
+        '<span class="nm"><b>' + esc(a.nome) + '</b><span>' + tamanho(a.tam) + '</span></span>' +
+        '<button type="button" data-tirar="' + i + '" aria-label="Remover ' + esc(a.nome) + '">×</button></li>';
+    }).join('');
+    var n = (S.anexos || []).length;
+    $('anxBtnTxt').textContent = n ? 'Anexar mais' : 'Anexar exames';
+    $('anxBtn').hidden = n >= MAX_ANEXOS;
+  }
+  $('anxBtn').addEventListener('click', function () { $('anxMsg').textContent = ''; $('anxInput').click(); });
+  $('anxLista').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tirar]'); if (!b) return;
+    S.anexos.splice(+b.getAttribute('data-tirar'), 1); desenharAnexos();
+  });
+  $('anxInput').addEventListener('change', function () {
+    var arquivos = [].slice.call(this.files || []); this.value = '';
+    S.anexos = S.anexos || [];
+    var vagas = MAX_ANEXOS - S.anexos.length;
+    if (arquivos.length > vagas) { $('anxMsg').textContent = 'Dá para anexar no máximo ' + MAX_ANEXOS + ' arquivos.'; arquivos = arquivos.slice(0, vagas); }
+    $('anxBtnTxt').textContent = 'Preparando…'; $('anxBtn').disabled = true;
+    var cadeia = Promise.resolve();
+    arquivos.forEach(function (f) {
+      cadeia = cadeia.then(function () { return prepararArquivo(f); }).then(function (a) {
+        var total = S.anexos.reduce(function (t, x) { return t + x.tam; }, 0) + a.tam;
+        if (total > MAX_TOTAL) throw new Error('Os exames juntos passam de 20 MB. Envie menos arquivos.');
+        S.anexos.push(a); desenharAnexos();
+      }).catch(function (er) { $('anxMsg').textContent = er.message; });
+    });
+    cadeia.then(function () { $('anxBtn').disabled = false; desenharAnexos(); });
+  });
+  function anexosParaEnvio() { return (S.anexos || []).map(function (a) { return { tipo: a.tipo, dados: a.dados }; }); }
+
+  /* ---------- Lateral (computador) ---------- */
+  function desenharLado(titulo, texto) {
+    $('lado').innerHTML = '<h2>' + esc(titulo) + '</h2><p>' + esc(texto) + '</p><ul>' +
+      (D.clinicas || []).map(function (c) {
+        return '<li class="lado-cli"><b>' + esc(c.nome) + '</b><span>' + esc(resumoHorarios(c.horarios || {})) + '</span><span>' + esc(String(c.endereco || '').replace(/,?\s*\d{5}-?\d{3}\s*$/, '')) + '</span></li>';
+      }).join('') + '</ul>';
+  }
+
   /* ---------- Etapa 4: confirmação ---------- */
   function gcalData(ds, h) { return new Date(ds + 'T' + h + ':00-03:00').toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   function mostrarConfirmacao() {
@@ -717,14 +851,15 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
     $('faixaRetorno').hidden = true;
     var linhas = [
       ['Clínica', r.clinica.nome],
-      ['Dia', dataLonga(r.data)],
+      ['Dia', dataLonga(r.data).charAt(0).toUpperCase() + dataLonga(r.data).slice(1)],
       ['Horário', r.hora + ' às ' + r.fim]
     ];
     if (animal) linhas.push(['Paciente', animal]);
     linhas.push(['Código', '<span class="codigo">' + esc(r.codigo) + '</span>']);
     $('ficha').innerHTML = linhas.map(function (l) { return '<div><dt>' + l[0] + '</dt><dd>' + (l[0] === 'Código' ? l[1] : esc(l[1])) + '</dd></div>'; }).join('');
     $('okNota').textContent = D.agenda.mensagemConfirmacao || '';
-    $('okEmail').innerHTML = r.emailTutor ? '<span class="enviado"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Confirmação enviada para ' + esc(r.emailTutor) + '</span>' : '';
+    var chipExames = r.exames ? '<span class="enviado"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>' + r.exames + (r.exames === 1 ? ' exame enviado' : ' exames enviados') + ' para a Dra.</span>' : '';
+    $('okEmail').innerHTML = chipExames + (r.emailTutor ? '<span class="enviado"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Confirmação enviada para ' + esc(r.emailTutor) + '</span>' : '');
     var p = r.data.split('-');
     var msg = 'Olá, ' + primeiroNome() + '! Agendei ' + (S.retorno ? 'o retorno' : 'uma consulta') + ' pelo site.\n\n' +
       (animal ? 'Paciente: ' + animal + '\n' : '') +
@@ -752,7 +887,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
   $('outra').addEventListener('click', function () {
     var manter = {};
     D.campos.forEach(function (f) { if (f.tipo === 'cpf' || f.tipo === 'telefone' || f.tipo === 'email' || f.id === 'tutor') manter[f.id] = S.valores[f.id] || S.dados[f.id] || ''; });
-    S = { etapa: 1, clinica: null, data: null, hora: null, mes: null, valores: manter, resultado: null };
+    S = { etapa: 1, clinica: null, data: null, hora: null, mes: null, valores: manter, resultado: null, anexos: [] };
     $('aceite').checked = false;
     var b = this; b.disabled = true; b.textContent = 'Carregando…';
     carregar(function () { b.disabled = false; b.textContent = 'Agendar outra consulta'; ir(1); })
@@ -873,6 +1008,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       S = { etapa: 1, clinica: S.clinica || null, data: null, hora: null, mes: null, valores: {}, resultado: null,
         retorno: { codigo: r.codigo, k: k, animal: animal, especie: r.especie, tutor: r.tutor, ate: r.ate } };
       $('frTitulo').textContent = 'Retorno de ' + animal;
+      desenharLado('Retorno de ' + animal, 'Escolha um horário até ' + dataLonga(r.ate) + '. Os dados da consulta já estão salvos, é só confirmar.');
       $('frTexto').textContent = 'Na ' + D.clinicas[0].nome + '. Escolha um horário até ' + dataLonga(r.ate) + '.';
       $('faixaRetorno').hidden = false;
       var lis = $('passos').querySelectorAll('button');
@@ -898,6 +1034,7 @@ if (window.top !== window.self) { document.documentElement.style.display = 'none
       $('rodapeTexto').innerHTML = esc(D.profissional.nome.replace(/^Dra?\.?\s+/i, '')) + ', médica veterinária, ' + esc(D.profissional.crmv) + '<br>' + esc(D.profissional.titulo || '');
     }
     if (D.clinicas.length === 1) { S.clinica = D.clinicas[0].id; }
+    desenharLado('Consulta de hematologia veterinária', 'Escolha a clínica, o dia e o horário. A confirmação aparece na hora e, se informar o e-mail, chega também por lá.');
     ir(1);
   }).catch(function (e) { falhaInicial(e && e.message !== 'rede' && e.message !== 'Failed to fetch' ? e.message : null); });
 })();
